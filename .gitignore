@@ -1,0 +1,11 @@
+bin/
+obj/
+build/
+*.user
+*.db*
+*.log
+.vs/
+artifacts/
+opn-*.png
+.env
+.env.*

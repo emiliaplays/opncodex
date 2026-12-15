@@ -1,0 +1,13 @@
+PASS local-sol:6.2 notepad image + field selection and text
+PASS local-sol:6.2 Notepad saved exact model text via mouse and keyboard
+PASS local-sol:6.2 msedge image + field selection and text
+PASS local-sol:6.2 Edge page received exact model text in matching field
+PASS local-astra:6.2 notepad image + field selection and text
+PASS local-astra:6.2 Notepad saved exact model text via mouse and keyboard
+PASS local-astra:6.2 msedge image + field selection and text
+PASS local-astra:6.2 Edge page received exact model text in matching field
+PASS local-astra:6.3 notepad image + field selection and text
+PASS local-astra:6.3 Notepad saved exact model text via mouse and keyboard
+PASS local-astra:6.3 msedge image + field selection and text
+PASS local-astra:6.3 Edge page received exact model text in matching field
+REAL DONE

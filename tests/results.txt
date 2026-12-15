@@ -1,0 +1,202 @@
+OpnCodex 12/16/2026 12:10:22 AM
+PASS live separate Windows test process
+PASS live Windows accessibility names
+PASS declined click reaches no target
+PASS live Windows mouse left click
+PASS live Unicode typing and Ctrl+A
+PASS live Windows key event Backspace
+PASS live mouse submits typed value
+PASS live wheel events
+PASS live Windows right click
+PASS live Windows double click
+PASS live hover within target
+PASS Sol supports vision and tools
+PASS live Sol image and accessibility target selection
+PASS live Sol requested click received
+PASS disconnect after approval blocks injection
+PASS Ollama + three local profiles
+PASS binding New chat
+PASS binding Temporary chat
+PASS binding Standalone chat
+PASS binding Open project
+PASS binding Branch chat
+PASS binding Find chat
+PASS binding Sidebar
+PASS binding Settings
+PASS binding Models
+PASS binding Profile
+PASS binding Outputs
+PASS binding Terminal
+PASS binding Git
+PASS binding Browser
+PASS binding Appshot
+PASS binding Mini
+PASS binding Pet
+PASS binding Command menu
+PASS key conflict
+PASS catalog
+PASS Profile
+PASS Account
+PASS Parental controls
+PASS Trusted contact
+PASS Safety & wellbeing
+PASS Usage & billing
+PASS General
+PASS Appearance
+PASS Notifications
+PASS Voice
+PASS Configuration
+PASS Personalization
+PASS Mini & Pets
+PASS Keyboard shortcuts
+PASS Import
+PASS Archived chats
+PASS Device storage
+PASS Data controls
+PASS Plugins
+PASS Passwords
+PASS Computer use
+PASS Appshots
+PASS Browser
+PASS Cloud computer
+PASS Hooks
+PASS Model Providers
+PASS Connections
+PASS Codex Cloud
+PASS Code Review
+PASS Git
+PASS Worktrees
+PASS Models
+PASS Automations
+PASS About OpnCodex
+PASS light theme and 125 percent interface
+PASS dark theme restored
+PASS web query encoding
+PASS installed speech synthesis
+PASS setting filter
+PASS discover all
+PASS model filter
+PASS legacy import
+PASS duplicate
+PASS model migration
+PASS branch
+PASS branch from earlier response
+PASS archive
+PASS one legacy backup
+PASS profile separation
+PASS archive restore
+PASS archive deduplication
+PASS restore detaches paths
+PASS interruption marked once
+PASS corrupt archive rollback
+PASS temporary
+PASS git commit
+PASS worktree
+PASS search
+PASS parent blocked
+PASS dotenv blocked
+PASS stored undo
+PASS scheduled draft
+PASS coalesce missed Dots
+PASS pause scheduled Dot
+PASS side chat opens
+PASS side chat closes
+PASS context summary preserves transcript
+PASS summary reused
+PASS MCP agent enabled
+PASS MCP tools/list
+PASS MCP tools/call
+PASS MCP crash recovery
+PASS MCP read-only block
+PASS reviewer tool isolation
+PASS two diff hunks
+PASS selective stage
+PASS selective unstage
+PASS worktree parsing
+PASS worktree cleanup guard
+PASS ConPTY session state
+PASS ConPTY exit
+PASS terminal assets
+PASS archive clean test worktree with recovery ref
+PASS restore worktree from recovery ref
+PASS worker copy isolated from source
+PASS worker concurrent edit rejected
+PASS dirty tree removal blocked
+PASS ambiguous worker edit rejected
+PASS snapshot escapes active HTML
+PASS loopback share live
+PASS snapshot privacy headers
+PASS wrong link rejected
+PASS link revocation
+PASS link expiry
+PASS offline WSB restrictions
+PASS only chosen sandbox input copied
+PASS sandbox input filter
+PASS added MCP server manual only
+PASS namespaced MCP exposure
+PASS namespaced MCP dispatch
+PASS MCP revocation
+PASS bundled skills catalog
+PASS automatic resume defaults off
+PASS resume only unfinished missing tag
+PASS download setting blocks resume
+PASS background Dots disabled by default
+PASS background draft delivered
+PASS no duplicate scheduled claim
+PASS device key stored per profile
+PASS two-profile encrypted handoff
+PASS revoked peer rejected
+PASS wrong handoff recipient rejected
+PASS tampered handoff rejected
+PASS window top masked, coordinates intact
+PASS mask off preserves capture
+PASS uninspected fields rejected
+PASS provider URL rejected http
+PASS provider URL rejected https
+PASS provider URL rejected https
+PASS review gateway sends only selected text to loopback
+PASS review gateway live response
+PASS storage guard
+PASS interrupted pull journal
+PASS download double start
+PASS download stream success
+PASS download stream error
+PASS malformed transfer
+PASS download cancel
+PASS create temporary profile
+PASS profile probe
+PASS remove temporary profile only
+PASS remote environment storage
+PASS remote disabled
+PASS remote gate
+PASS profile edit
+PASS draft
+PASS terminal
+PASS read-only exposure
+PASS read-only enforcement
+PASS refused edit
+PASS approved write
+PASS approved replace
+PASS persistent before and after
+PASS undo blocks external edits
+PASS restore original bytes from database
+PASS appshot
+PASS validate test window
+PASS closed target rejected
+PASS WebView2 local HTML
+PASS xterm web channel ready
+PASS pet
+PASS worker cancellation
+PASS remote and browser default off
+PASS secondary conversation during active run
+PASS side chat live inference
+PASS agent local-sol:6.2
+PASS agent local-astra:6.2
+PASS agent local-astra:6.3
+PASS live context compression
+PASS live parallel reviewers
+PASS event log
+PASS metrics
+PASS live text-only background Ollama task
+PASS live approved isolated Ollama edit
+DONE

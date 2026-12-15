@@ -1,0 +1,137 @@
+<Window x:Class="OpnCodex.Main" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="OpnCodex  •  Ollama" Foreground="{DynamicResource opnF3F3F3}" FontFamily="Segoe UI" FontWeight="Medium" FontSize="14" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" Width="1400" Height="900" MinWidth="790" MinHeight="540" WindowStartupLocation="CenterScreen" WindowState="Maximized" SizeChanged="ResizeUI" PreviewKeyDown="Hotkey">
+<WindowChrome.WindowChrome><WindowChrome CaptionHeight="35" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
+<Window.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0.72,1"><GradientStop Color="#1A1E1F" Offset="0"/><GradientStop Color="#231B19" Offset=".45"/><GradientStop Color="#1E1E1E" Offset="1"/></LinearGradientBrush></Window.Background>
+<Window.Resources>
+<sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">7</sys:Double>
+<Style TargetType="Button">
+<Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource opnCECDCD}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="8,5"/><Setter Property="HorizontalContentAlignment" Value="Center"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource opn494747}"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value=".38"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style x:Key="i" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/><Setter Property="FontSize" Value="13"/><Setter Property="Width" Value="32"/><Setter Property="Height" Value="29"/><Setter Property="Padding" Value="0"/></Style>
+<Style TargetType="ScrollBar">
+<Setter Property="Width" Value="7"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Track x:Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="{DynamicResource opn61A19D9B}" Margin="1,0" CornerRadius="3"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="ListBoxItem"><Setter Property="Padding" Value="8,5"/><Setter Property="Margin" Value="0,1,7,1"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="bb" CornerRadius="8" Padding="{TemplateBinding Padding}" Background="Transparent"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bb" Property="Background" Value="{DynamicResource opn2C2B2B}"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="bb" Property="Background" Value="{DynamicResource opn353030}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style x:Key="popupCard" TargetType="Border"><Setter Property="CornerRadius" Value="18"/><Setter Property="Padding" Value="12"/><Setter Property="Background" Value="{DynamicResource opn2C2B2B}"/><Setter Property="BorderBrush" Value="{DynamicResource opn454444}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Margin" Value="5,5,5,7"/></Style>
+</Window.Resources>
+<Grid x:Name="shell">
+<Grid.RowDefinitions><RowDefinition Height="36"/><RowDefinition/></Grid.RowDefinitions>
+<DockPanel LastChildFill="False" TextElement.Foreground="{DynamicResource opn939292}">
+<StackPanel Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True" Margin="4,0">
+<Button Style="{StaticResource i}" Content="&#xE8A1;" Click="ToggleSidebar" ToolTip="Toggle sidebar  Ctrl+B"/>
+<Button Style="{StaticResource i}" Content="&#xE76B;" Click="Navigate" Tag="1" ToolTip="Previous chat" FontSize="10"/>
+<Button Style="{StaticResource i}" Content="&#xE76C;" Click="Navigate" Tag="-1" ToolTip="Next chat" FontSize="10"/>
+<Button Click="TopMenu" Content="File" Margin="8,0,4,0" Foreground="{DynamicResource opnA5A4A4}"/><Button Click="TopMenu" Content="Edit" Margin="0,0,4,0" Foreground="{DynamicResource opnA5A4A4}"/><Button Click="TopMenu" Content="View" Margin="0,0,4,0" Foreground="{DynamicResource opnA5A4A4}"/><Button Click="TopMenu" Content="Help" Foreground="{DynamicResource opnA5A4A4}"/>
+</StackPanel>
+<StackPanel DockPanel.Dock="Right" Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True">
+<Button Style="{StaticResource i}" Width="46" FontSize="10" Height="36" Content="&#xE921;" Click="Win" Tag="min"/><Button Style="{StaticResource i}" Width="46" FontSize="10" Height="36" Content="&#xE923;" x:Name="max" Click="Win" Tag="max"/><Button Style="{StaticResource i}" Width="46" FontSize="10" Height="36" Content="&#xE8BB;" Click="Win" Tag="close"/>
+</StackPanel>
+</DockPanel>
+<Grid Grid.Row="1" x:Name="conversation"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<DockPanel x:Name="sidebar" Width="290" Margin="0,0,0,0">
+<StackPanel DockPanel.Dock="Top" Margin="8,0,14,0">
+<DockPanel Height="47" LastChildFill="False" Margin="0,0,0,7">
+<Button Click="TopMenu" Tag="Local" HorizontalContentAlignment="Left" ToolTip="OpnCodex · Local Ollama client"><StackPanel Orientation="Horizontal"><TextBlock Text="OpnCodex" FontWeight="SemiBold" FontSize="19"/><TextBlock Text="⌄" Foreground="{DynamicResource opn999}" Margin="8,2,0,0"/></StackPanel></Button>
+<Button DockPanel.Dock="Right" Style="{StaticResource i}" Click="Search" Content="&#xE721;" ToolTip="Search chats  Ctrl+K"/>
+<Button DockPanel.Dock="Right" Style="{StaticResource i}" Click="Filter" Content="&#xE71C;" ToolTip="Filter by project"/>
+</DockPanel>
+<TextBox Visibility="Collapsed" x:Name="query" Margin="6,0,4,8" Padding="8,5" Background="{DynamicResource opn363434}" Foreground="{DynamicResource opnFFFFFF}" BorderThickness="0" CaretBrush="{DynamicResource opnFFFFFF}" TextChanged="FilterChanged"/>
+<Button Click="NewChat" HorizontalContentAlignment="Left" Height="32"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe Fluent Icons" Text="&#xE70F;" FontSize="14" VerticalAlignment="Center" Margin="1,0,10,0"/> <TextBlock Text="New chat"/></StackPanel></Button>
+<Button Click="OpenDots" HorizontalContentAlignment="Stretch" Height="32" ToolTip="Local scheduled tasks"><DockPanel><TextBlock x:Name="dotCount" DockPanel.Dock="Right" FontFamily="Segoe Fluent Icons" Margin="0,1,7,0" FontSize="13"/><TextBlock FontFamily="Segoe Fluent Icons" Text="&#xE916;" VerticalAlignment="Center" Margin="1,0,10,0"/><TextBlock Text="Dot"/></DockPanel></Button>
+<Button Click="SelectWindow" HorizontalContentAlignment="Left" Height="32" ToolTip="Computer Use"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe Fluent Icons" Text="&#xE7F4;" VerticalAlignment="Center" Margin="1,0,10,0"/><TextBlock x:Name="desktop" Text="Computer Use"/></StackPanel></Button>
+<TextBlock x:Name="targetInfo" Cursor="Hand" MouseLeftButtonUp="InspectWindow" Visibility="Collapsed" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource opn86B6F9}" Margin="32,0,2,0" FontSize="12"/>
+<Button Click="Folder" HorizontalContentAlignment="Left" Height="32"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe Fluent Icons" Text="&#xE8B7;" Margin="1,0,10,0" VerticalAlignment="Center"/><TextBlock x:Name="project" MaxWidth="202" TextTrimming="CharacterEllipsis"/></StackPanel></Button>
+</StackPanel>
+<DockPanel DockPanel.Dock="Bottom" Margin="8,6,14,7" Height="31">
+<Button Style="{StaticResource i}" DockPanel.Dock="Right" Click="OpenPrefs" Tag="Local" Content="&#xE713;" ToolTip="Settings"/>
+<Button Click="TopMenu" Tag="Local" HorizontalContentAlignment="Left"><StackPanel Orientation="Horizontal"><Border Width="18" Height="18" CornerRadius="9" Background="{DynamicResource opn645486}"><TextBlock x:Name="avatar" Text="L" FontSize="11" Foreground="White" HorizontalAlignment="Center"/></Border><TextBlock x:Name="health" Margin="7,0" Foreground="{DynamicResource opnA39F9F}" Text="OpnCodex · Ollama" FontSize="13"/></StackPanel></Button></DockPanel>
+<ScrollViewer VerticalScrollBarVisibility="Auto" Margin="8,3,2,0">
+<StackPanel>
+<StackPanel x:Name="projects"/>
+<TextBlock Text="Recents" FontWeight="SemiBold" Foreground="{DynamicResource opn969292}" Margin="8,23,0,7"/>
+<ListBox x:Name="history" Background="Transparent" Foreground="{DynamicResource opnD9D8D8}" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled" SelectionChanged="PickChat"><ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" MaxWidth="238"/></DataTemplate></ListBox.ItemTemplate></ListBox>
+</StackPanel></ScrollViewer>
+</DockPanel>
+<Border x:Name="chatSurface" Grid.Column="1" CornerRadius="12,0,0,12" Background="{DynamicResource opn181818}" BorderThickness="1,1,0,0" BorderBrush="{DynamicResource opn222}">
+<Grid>
+<Grid.RowDefinitions><RowDefinition Height="46"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<DockPanel Margin="12,0,10,0" LastChildFill="False">
+<Button x:Name="titleButton" Click="TopMenu" Tag="Chat" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource opnF3F3F3}" HorizontalContentAlignment="Left" MaxWidth="450"><StackPanel Orientation="Horizontal"><TextBlock x:Name="chatTitle" TextTrimming="CharacterEllipsis" MaxWidth="320"/><TextBlock Text="⌄" Margin="8,-2,0,0"/></StackPanel></Button>
+<Button DockPanel.Dock="Right" Style="{StaticResource i}" Click="SideChat" Content="&#xE8A7;" ToolTip="Side chat · local text only"/>
+<Button DockPanel.Dock="Right" Style="{StaticResource i}" Click="TogglePanel" Content="&#xE8A1;" ToolTip="Toggle side panel"/>
+<Button DockPanel.Dock="Right" Style="{StaticResource i}" Click="ShowGit" Content="&#xE943;" ToolTip="Git and changes"/><Button DockPanel.Dock="Right" Style="{StaticResource i}" Click="ShowTerminal" Content="&#xE756;" ToolTip="Terminal"/>
+<Button DockPanel.Dock="Right" Style="{StaticResource i}" Click="Export" Content="&#xE898;" ToolTip="Export chat"/>
+</DockPanel>
+<Grid Grid.Row="1">
+<StackPanel x:Name="welcome" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,35">
+<TextBlock x:Name="questionTitle" Text="What are we working on?" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,22"/>
+<WrapPanel HorizontalAlignment="Center"><Button Click="Suggest" Background="{DynamicResource opn262626}" Content="Projekt erklären"/><Button Click="Suggest" Background="{DynamicResource opn262626}" Content="Code prüfen" Margin="8,0"/><Button Click="Suggest" Background="{DynamicResource opn262626}" Content="Tests ergänzen"/></WrapPanel>
+</StackPanel>
+<ScrollViewer x:Name="scroll" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+<Grid Margin="20,26,13,16"><StackPanel MaxWidth="736" x:Name="chat"/></Grid>
+</ScrollViewer>
+</Grid>
+<Grid Grid.Row="2" Margin="20,0,20,15"><StackPanel MaxWidth="736">
+<TextBlock x:Name="status" Foreground="{DynamicResource opn969393}" Margin="5,1,0,7" TextTrimming="CharacterEllipsis" FontSize="12"/>
+<Border Background="{DynamicResource opn353434}" CornerRadius="22" Padding="10,12,8,7">
+<StackPanel>
+<WrapPanel x:Name="attachments" Margin="4,0"/>
+<Grid Margin="2,0,4,3"><TextBlock x:Name="hint" Text="Ask OpnCodex anything" Foreground="{DynamicResource opnAAA7A7}" Margin="1,2" IsHitTestVisible="False"/>
+<TextBox x:Name="input" AllowDrop="True" PreviewDragOver="FileHover" PreviewDrop="FileDrop" Foreground="{DynamicResource opnF6F5F5}" Background="Transparent" BorderThickness="0" CaretBrush="{DynamicResource opnFFFFFF}" FontSize="14" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="41" MaxHeight="168" VerticalScrollBarVisibility="Auto" PreviewKeyDown="KeyInput" TextChanged="Hint" ToolTip="Enter to send · Shift + Enter for a new line"/></Grid>
+<DockPanel Height="35" LastChildFill="False">
+<Button DockPanel.Dock="Right" x:Name="send" Width="28" Height="28" Margin="6,0,0,0" Click="Send" ToolTip="Send"><Button.Template><ControlTemplate TargetType="Button"><Border Background="{DynamicResource opn316AC4}" CornerRadius="15"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Button.Template><TextBlock Text="↑" FontSize="18" Margin="0,-4,0,0" Foreground="White"/></Button>
+<Button DockPanel.Dock="Right" Style="{StaticResource i}" Click="Dictate" Content="&#xE720;" ToolTip="Windows voice typing · Win+H"/>
+<DockPanel x:Name="controls" DockPanel.Dock="Right"><Button x:Name="model" Click="Choose" Foreground="{DynamicResource opnFFFFFF}" Padding="7,5" ToolTip="Local model and effort"><StackPanel Orientation="Horizontal"><TextBlock FontSize="13" x:Name="modelName" MaxWidth="155" TextTrimming="CharacterEllipsis"/><TextBlock FontSize="13" x:Name="levelName" Foreground="{DynamicResource opnA6A3A3}" Margin="4,0,0,0"/></StackPanel></Button></DockPanel>
+<Button x:Name="plus" Style="{StaticResource i}" Click="TopMenu" Tag="Plus" Content="&#xE710;" ToolTip="Attach files or open a project" Width="26"/>
+<CheckBox x:Name="agent" IsChecked="True" VerticalAlignment="Center" Margin="8,0" Cursor="Hand" ToolTip="Project tools · Changes require approval"><CheckBox.Template><ControlTemplate TargetType="CheckBox"><Border Background="Transparent" Padding="3,4"><TextBlock x:Name="mode" FontSize="13" Text="Chat only" Foreground="{DynamicResource opnBDBBBB}"/></Border><ControlTemplate.Triggers><MultiTrigger><MultiTrigger.Conditions><Condition Property="IsChecked" Value="True"/><Condition Property="IsEnabled" Value="True"/></MultiTrigger.Conditions><Setter TargetName="mode" Property="Text" Value="{DynamicResource accessLabel}"/><Setter TargetName="mode" Property="Foreground" Value="{DynamicResource opnFF8234}"/></MultiTrigger></ControlTemplate.Triggers></ControlTemplate></CheckBox.Template></CheckBox>
+</DockPanel>
+</StackPanel></Border></StackPanel></Grid>
+<Border Grid.Row="1" x:Name="panel" Width="302" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,2,8,0" Background="{DynamicResource opn2D2C2C}" CornerRadius="18" Padding="20,10,14,14">
+<ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="390"><StackPanel>
+<DockPanel><Button DockPanel.Dock="Right" Style="{StaticResource i}" Click="Export" Content="&#xE710;" ToolTip="Save output"/><TextBlock Text="Outputs" FontSize="13" Foreground="{DynamicResource opnC3BFBF}" VerticalAlignment="Center"/></DockPanel>
+<StackPanel x:Name="outputs"/>
+<Border Background="{DynamicResource opn434141}" Height="1" Margin="0,7,6,6"/>
+<DockPanel><Button DockPanel.Dock="Right" Style="{StaticResource i}" Click="Attach" Content="&#xE710;" ToolTip="Add source"/><TextBlock Text="Sources" FontSize="13" Foreground="{DynamicResource opnC3BFBF}" VerticalAlignment="Center"/></DockPanel>
+<StackPanel x:Name="sources"/>
+<Button Click="OpenCode" HorizontalContentAlignment="Left" Padding="0,5" Foreground="{DynamicResource opn969494}" FontSize="13" Content="↗    OpenCode"/>
+</StackPanel></ScrollViewer></Border>
+</Grid></Border>
+</Grid>
+<Grid x:Name="settings" Grid.Row="1" Visibility="Collapsed">
+<Grid.ColumnDefinitions><ColumnDefinition Width="290"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<DockPanel x:Name="settingsMenu" Margin="8,0,8,8">
+<Button DockPanel.Dock="Top" Click="Back" Content="←    Back to app" HorizontalContentAlignment="Left" Height="33"/>
+<Border DockPanel.Dock="Top" Margin="0,10,0,12" BorderBrush="{DynamicResource opn464646}" CornerRadius="17" BorderThickness="1" Padding="10,6">
+<DockPanel><TextBlock FontFamily="Segoe Fluent Icons" Text="&#xE721;" Margin="1,2,7,0" FontSize="13" Foreground="{DynamicResource opnA1A1A1}"/><Grid><TextBlock x:Name="findHint" Text="Search" Foreground="{DynamicResource opn9D9D9D}" IsHitTestVisible="False"/><TextBox x:Name="find" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource opnFFFFFF}" CaretBrush="{DynamicResource opnFFFFFF}" TextChanged="FindPage"/></Grid></DockPanel>
+</Border>
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="nav"/></ScrollViewer>
+</DockPanel>
+<Border Grid.Column="1" x:Name="pageSurface" Background="{DynamicResource opn181818}" CornerRadius="12,0,0,12">
+<ScrollViewer x:Name="settingsScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+<StackPanel Margin="28,26,28,64" MaxWidth="768" x:Name="body"/>
+</ScrollViewer>
+</Border></Grid>
+<Popup x:Name="tune" PlacementTarget="{Binding ElementName=model}" Placement="Top" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+<Border Style="{StaticResource popupCard}" Width="256" Padding="12,7,12,12">
+<StackPanel>
+<Grid Height="45">
+<Button Style="{StaticResource i}" Content="&#xE945;" Click="Fast" HorizontalAlignment="Left" VerticalAlignment="Top" ToolTip="Fast · Direct"/>
+<Button Style="{StaticResource i}" Content="&#xE777;" Click="Reset" HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="Reset"/>
+<StackPanel HorizontalAlignment="Center"><TextBlock x:Name="effort" Text="High" Foreground="{DynamicResource opn8EC7FF}" FontSize="15" HorizontalAlignment="Center" FontWeight="SemiBold"/><Button x:Name="which" Click="ListModels" FontSize="12" Padding="6,0,6,3" Foreground="{DynamicResource opnBAB7B7}"/></StackPanel>
+</Grid>
+<Grid Height="28" Margin="0,6,0,0"><Border Background="{DynamicResource opn464444}" CornerRadius="12" Height="24"/><Border x:Name="fill" Background="{DynamicResource opn0089FF}" CornerRadius="12,0,0,12" Height="24" HorizontalAlignment="Left"/>
+<Grid Margin="12,0"><Ellipse Fill="#66888888" Width="4" Height="4" HorizontalAlignment="Left"/><Ellipse Fill="#66CECECE" Width="4" Height="4" HorizontalAlignment="Left" Margin="51,0,0,0"/><Ellipse Fill="#66CECECE" Width="4" Height="4"/><Ellipse Fill="#66CECECE" Width="4" Height="4" HorizontalAlignment="Right" Margin="0,0,51,0"/><Ellipse Fill="#66CECECE" Width="4" Height="4" HorizontalAlignment="Right"/></Grid>
+<Slider x:Name="slider" Minimum="0" Maximum="4" TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" ValueChanged="LevelChanged" Background="Transparent">
+<Slider.Template><ControlTemplate TargetType="Slider"><Grid Background="Transparent"><Track x:Name="PART_Track"><Track.Thumb><Thumb Width="28" Height="28" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Fill="White"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid></ControlTemplate></Slider.Template>
+</Slider>
+</Grid>
+</StackPanel>
+</Border>
+</Popup>
+<Popup x:Name="fly" Placement="Top" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+<Border Style="{StaticResource popupCard}" Width="255" Padding="6,8"><ScrollViewer MaxHeight="310" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="items"/></ScrollViewer></Border>
+</Popup>
+</Grid></Window>
+
+
