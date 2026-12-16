@@ -114,8 +114,8 @@ public partial class Main
         DockPanel.SetDock(label, Dock.Top);
         p.Children.Add(label);
         var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-        var no = new Button { Content = "Abbrechen", IsCancel = true, IsDefault = true, Padding = new Thickness(18, 9, 18, 9), Margin = new Thickness(6) };
-        var yes = new Button { Content = "Einmal erlauben", Padding = no.Padding, Margin = no.Margin };
+        var no = new Button { Content = "Cancel", IsCancel = true, IsDefault = true, Padding = new Thickness(18, 9, 18, 9), Margin = new Thickness(6) };
+        var yes = new Button { Content = "Allow once", Padding = no.Padding, Margin = no.Margin };
         yes.Click += (_, _) => w.DialogResult = true;
         no.Click += (_, _) => w.DialogResult = false;
         row.Children.Add(no);
@@ -160,7 +160,7 @@ public partial class Main
         if (name == "powershell" && Enabled("allowShell", true))
         {
             var cmd = Arg("command");
-            Review("PowerShell freigeben", s.Root + "\nMit deinen Windows-Rechten, auch außerhalb des Projekts. Der Befehl kann Daten ändern und Netzwerkzugriff haben.", Preview(cmd));
+            Review("Review PowerShell command", s.Root + "\nThis command runs with your Windows permissions, including outside the project. It can change files and access the network.", Preview(cmd));
             var start = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe")) { WorkingDirectory = s.Root, UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
             foreach (var arg in new[] { "-NoProfile", "-NonInteractive", "-Command", cmd })
                 start.ArgumentList.Add(arg);
@@ -203,7 +203,7 @@ public partial class Main
         var panels = new System.Windows.Controls.Primitives.UniformGrid { Columns = 2 };
         panels.Children.Add(Preview(before));
         panels.Children.Add(Preview(after));
-        Review("Datei schreiben", path + "\nLinks bisheriger Inhalt   /   Rechts vorgeschlagener Inhalt", panels);
+        Review("Write file", path + "\nCurrent contents on the left   /   Proposed contents on the right", panels);
         Safe(s.Root, Arg("path"));
         if (File.Exists(path) != exists || exists && Read(path) != before)
             throw new IOException("File changed during review");

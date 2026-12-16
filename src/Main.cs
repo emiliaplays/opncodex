@@ -46,7 +46,7 @@ public class Session
     public List<string> Files { get; set; } = [];
     public List<string> Results { get; set; } = [];
     public List<Line> Lines { get; set; } = [];
-    public string Title => Name != "" ? Name : Lines.FirstOrDefault()?.Text.Split('\n')[0] ?? "Neuer Chat";
+    public string Title => Name != "" ? Name : Lines.FirstOrDefault()?.Text.Split('\n')[0] ?? "New chat";
 }
 public partial class Main : Window
 {
@@ -139,7 +139,7 @@ public partial class Main : Window
     }
     void DeleteChat(object sender, RoutedEventArgs e)
     {
-        if (s.Lines.Count == 0 || MessageBox.Show(this, "Diesen Verlauf dauerhaft löschen?", "OpnCodex", MessageBoxButton.YesNo) != MessageBoxResult.Yes)
+        if (s.Lines.Count == 0 || MessageBox.Show(this, "Permanently delete this chat?", "OpnCodex", MessageBoxButton.YesNo) != MessageBoxResult.Yes)
             return;
         try
         {
@@ -171,7 +171,7 @@ public partial class Main : Window
         }
         if (!Directory.Exists(s.Root))
         {
-            status.Text = "Öffne zuerst ein Projekt.";
+            status.Text = "Open a project first.";
             return;
         }
         try
@@ -179,15 +179,15 @@ public partial class Main : Window
             var path = Environment.GetEnvironmentVariable("PATH")!.Split(';').Where(Path.IsPathFullyQualified).Select(x => Path.Combine(x, "opencode.cmd")).First(File.Exists);
             Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "cmd.exe"), "/d /k \"\"" + path + "\" -m ollama/" + Tag + "\"") { WorkingDirectory = s.Root, UseShellExecute = true });
         }
-        catch { status.Text = "OpenCode konnte nicht gestartet werden."; }
+        catch { status.Text = "Could not start OpenCode."; }
     }
     void Suggest(object sender, RoutedEventArgs e)
     {
         input.Text = ((Button)sender).Content.ToString() switch
         {
-            "Projekt erklären" => "Erkläre die Architektur und zeige mir die wichtigsten Einstiegspunkte.",
-            "Code prüfen" => "Prüfe den Code auf konkrete Fehler. Nenne Datei, Ursache und Lösung.",
-            _ => "Finde eine wichtige ungetestete Funktion und ergänze passende Tests."
+            "Explain project" => "Explain the architecture and show me the main entry points.",
+            "Review code" => "Review the code for bugs. For each issue, identify the file, explain the cause and suggest a fix.",
+            _ => "Find an important function that lacks test coverage and add tests for it."
         };
         input.Focus();
         input.CaretIndex = input.Text.Length;
@@ -267,8 +267,8 @@ public partial class Main : Window
             string lang = !parts[i].StartsWith("\n") && !parts[i].StartsWith("\r") && nl is > 0 and < 30 ? part[..nl].Trim() : "";
             string code = lang == "" ? part : part[(nl + 1)..];
             var row = new DockPanel { Margin = new Thickness(4, 10, 4, 0) };
-            var copy = new Button { Content = "Kopieren", Padding = new Thickness(9, 4, 9, 4), FontSize = 12 };
-            copy.Click += async (_, _) => { try { Clipboard.SetText(code); copy.Content = "Kopiert"; } catch { copy.Content = "Fehler"; } await Task.Delay(1300); copy.Content = "Kopieren"; };
+            var copy = new Button { Content = "Copy", Padding = new Thickness(9, 4, 9, 4), FontSize = 12 };
+            copy.Click += async (_, _) => { try { Clipboard.SetText(code); copy.Content = "Copied"; } catch { copy.Content = "Error"; } await Task.Delay(1300); copy.Content = "Copy"; };
             DockPanel.SetDock(copy, Dock.Right);
             row.Children.Add(copy);
             row.Children.Add(new TextBlock { Text = lang, Foreground = ColorOf("#B6B6B6"), VerticalAlignment = VerticalAlignment.Center });
@@ -305,7 +305,7 @@ public partial class Main : Window
             return;
         if (q.Length > 30000)
         {
-            status.Text = "Bitte kürze die Eingabe auf 30.000 Zeichen.";
+            status.Text = "Shorten your message to 30,000 characters or fewer.";
             return;
         }
         if (settings.IsVisible)
@@ -323,7 +323,7 @@ public partial class Main : Window
         input.Clear();
         send.Content = "■";
         send.ToolTip = "Stop";
-        Add(new("user", q, "Du"));
+        Add(new("user", q, "You"));
         Save();
         try
         {
@@ -336,8 +336,8 @@ public partial class Main : Window
             TraceTurn("completed", Tag);
             Notify("Task completed");
         }
-        catch (OperationCanceledException) { TraceTurn("cancelled", ""); status.Text = "Gestoppt"; queue.Clear(); steering = null; }
-        catch (Exception ex) { TraceTurn("failed", ex.GetType().Name); queue.Clear(); steering = null; Add(new("tool", ex.Message, "Hinweis")); status.Text = "Aufgabe unterbrochen · Ollama und Profil prüfen"; }
+        catch (OperationCanceledException) { TraceTurn("cancelled", ""); status.Text = "Stopped"; queue.Clear(); steering = null; }
+        catch (Exception ex) { TraceTurn("failed", ex.GetType().Name); queue.Clear(); steering = null; Add(new("tool", ex.Message, "Notice")); status.Text = "Task interrupted. Check Ollama and your model profile."; }
         finally { turnImages.Clear(); if (!s.Temp) vault.Remove(Scope("running"), s.Id); Save(); ShowChanges(); active.Dispose(); active = null; sidebar.IsEnabled = controls.IsEnabled = plus.IsEnabled = panel.IsEnabled = titleButton.IsEnabled = true; UpdateHeader(); send.Content = "↑"; send.ToolTip = "Send"; input.Focus(); ContinueQueue(); }
     }
 }

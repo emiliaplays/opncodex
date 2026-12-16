@@ -104,7 +104,7 @@ public partial class Main
                         var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(160) };
                         timer.Tick += (_, _) =>
                         {
-                            var modal = OwnedWindows.Cast<Window>().FirstOrDefault(w => w.IsVisible && w.Title is "Computer Use" or "Text eingeben" or "Visible control names");
+                            var modal = OwnedWindows.Cast<Window>().FirstOrDefault(w => w.IsVisible && w.Title is "Computer Use" or "Type text" or "Visible control names");
                             if (modal?.Content is not DockPanel box)
                                 return;
                             var question = box.Children.OfType<TextBlock>().First().Text;

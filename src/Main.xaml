@@ -66,7 +66,7 @@
 <Grid Grid.Row="1">
 <StackPanel x:Name="welcome" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,35">
 <TextBlock x:Name="questionTitle" Text="What are we working on?" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,22"/>
-<WrapPanel HorizontalAlignment="Center"><Button Click="Suggest" Background="{DynamicResource opn262626}" Content="Projekt erklären"/><Button Click="Suggest" Background="{DynamicResource opn262626}" Content="Code prüfen" Margin="8,0"/><Button Click="Suggest" Background="{DynamicResource opn262626}" Content="Tests ergänzen"/></WrapPanel>
+<WrapPanel HorizontalAlignment="Center"><Button Click="Suggest" Background="{DynamicResource opn262626}" Content="Explain project"/><Button Click="Suggest" Background="{DynamicResource opn262626}" Content="Review code" Margin="8,0"/><Button Click="Suggest" Background="{DynamicResource opn262626}" Content="Add tests"/></WrapPanel>
 </StackPanel>
 <ScrollViewer x:Name="scroll" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
 <Grid Margin="20,26,13,16"><StackPanel MaxWidth="736" x:Name="chat"/></Grid>

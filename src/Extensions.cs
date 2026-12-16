@@ -186,7 +186,7 @@ public partial class Main
                 clientInfo = new
                 {
                     name = "OpnCodex",
-                    version = "0.10.0"
+                    version = "0.10.1"
                 }
             });
             await p.StandardInput.WriteLineAsync("{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}");

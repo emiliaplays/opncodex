@@ -12,9 +12,9 @@ public partial class Main
         using var restored = LocalKey(vault, "qa-two");
         Check(Own(bob).Id == Own(restored).Id && Own(alice).Id != Own(bob).Id, "device key stored per profile");
         var card = Own(alice);
-        var packet = Wrap(alice, Own(bob), "text only: Größen");
+        var packet = Wrap(alice, Own(bob), "text only: café");
         var copy = JsonSerializer.Deserialize<Packet>(JsonSerializer.Serialize(packet))!;
-        Check(Unwrap(restored, [card], copy) == "text only: Größen", "two-profile encrypted handoff");
+        Check(Unwrap(restored, [card], copy) == "text only: café", "two-profile encrypted handoff");
         try
         {
             Unwrap(bob, [], copy);

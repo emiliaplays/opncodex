@@ -1,0 +1,48 @@
+PASS page and model counts
+PASS empty conversation title
+PASS English composer defaults
+PASS render Profile
+PASS render Account
+PASS render Parental controls
+PASS render Trusted contact
+PASS render Safety & wellbeing
+PASS render Usage & billing
+PASS render General
+PASS render Appearance
+PASS render Notifications
+PASS render Voice
+PASS render Configuration
+PASS render Personalization
+PASS render Mini & Pets
+PASS render Keyboard shortcuts
+PASS render Import
+PASS render Archived chats
+PASS render Device storage
+PASS render Data controls
+PASS render Plugins
+PASS render Passwords
+PASS render Computer use
+PASS render Appshots
+PASS render Browser
+PASS render Cloud computer
+PASS render Hooks
+PASS render Model Providers
+PASS render Connections
+PASS render Codex Cloud
+PASS render Code Review
+PASS render Git
+PASS render Worktrees
+PASS render Models
+PASS render Automations
+PASS render About OpnCodex
+PASS English settings search
+PASS render model catalog
+PASS high-memory catalog warnings
+PASS Explain project
+PASS Review code
+PASS Add tests
+PASS preserve explicit legacy composer preference
+PASS restore English composer
+PASS Cancel is the safe default
+PASS Allow once closes the sample preview
+ENGLISH UI DONE

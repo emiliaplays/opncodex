@@ -8,7 +8,7 @@
   <DebugType>none</DebugType>
 </PropertyGroup>
 <PropertyGroup>
- <Version>0.10.0</Version>
+ <Version>0.10.1</Version>
  <Authors>glitchbyemilia (Emilia Blau); codex (GPT-6.3 Astra)</Authors>
  <Product>OpnCodex</Product>
  <ApplicationIcon>app.ico</ApplicationIcon>

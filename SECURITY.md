@@ -1,18 +1,36 @@
-# Sicherheit und Meldungen
+# Security policy
 
-OpnCodex ist eine lokale Vorabversion. Bitte Hinweise zur Reproduktion ohne echte Tokens, Kontoangaben, Screenshots oder private Dateien an die Projektleitung geben. Es ist kein öffentliches Meldesystem eingerichtet.
+OpnCodex is a preview release. Use trusted projects and review every action that can change files, operate a window or send data outside your computer.
 
-- Nur vertrauenswürdige Projekte und Programme öffnen. Die Pfadprüfung gilt für die eingebauten Dateiwerkzeuge. Eine freigegebene PowerShell, das manuelle Terminal, Git-Hooks, MCP-Programme und OpenCode laufen mit den Windows-Benutzerrechten. Sie sind keine isolierte Umgebung.
-- Das Chatfenster kommuniziert über eine benutzergebundene Named Pipe mit einem eigenen Prozess für jede Modellanfrage. Das ist keine Prozess-Sandbox. Die Werkzeugausführung wird separat im Desktop-Client bestätigt.
-- Das Fenster für Computer Use sichtbar halten. Keine Kennwörter, Passkeys oder vertraulichen Inhalte freigeben. Fokus- und Fenstertests können nicht jede nachträgliche Änderung einer Bildschirmposition erkennen.
-- Im Browser sind externe Ziele standardmäßig deaktiviert. Die Navigationseinschränkung ersetzt keine Firewall. Produktive Anmeldungen im eigenen Standardbrowser durchführen. Der App-Ordner ist keine Geheimnisablage.
-- Profile sind keine Sicherheitsgrenzen. Datenbank, lokale Protokolle und Exporte als privat behandeln. Temporäre Chats unterdrücken den internen Gesprächsverlauf. Sie verhindern keine durch Werkzeuge entstandenen Dateien oder Protokolle anderer Prozesse.
-- Remote-Textanfragen sind optional und werden einzeln bestätigt. Für vertrauliche Aufgaben den lokalen Client verwenden und externe Dienste, Diktat und fremde Programme deaktiviert lassen.
-- Kein automatischer Update-Dienst und keine Codesignatur. Archiv gegen die separat bereitgestellten SHA-256-Werte prüfen.
-- Links zu lokalen Momentaufnahmen können von Programmen auf demselben Rechner mit Kenntnis der URL aufgerufen werden. Bei Bedarf unter Data controls widerrufen. Vorher gespeicherte Kopien bleiben erhalten.
-- Git-Arbeitskopien trennen Dateistände. Nur die gesondert gestartete Windows Sandbox ist eine Gastumgebung. Die WSB-Ausgabe enthält Kopien der ausgewählten Dateien. Nur vertrauenswürdige Ordner verwenden.
-- Hintergrundaufträge nach dem Schließen sind standardmäßig aus. Sie laufen auf ausdrücklichen Wunsch ohne Werkzeuge und verarbeiten nur die eingetragenen Aufgaben. Beim Öffnen der App endet der Hintergrundprozess.
-- Das Aktivieren mehrerer MCP-Server erlaubt dem Modell Anfragen. Prüfe den vollständigen Dateipfad und die Argumente bei jeder Freigabe.
-- Gerätekarten enthalten öffentliche Schlüssel. Vor dem Koppeln auf beiden Seiten den angezeigten Fingerabdruck unabhängig vergleichen. Je Profil wird beim ersten Gebrauch ein eigener P-256-Schlüssel angelegt. Der private Schlüssel wird mit Windows-Datenschutz für das aktuelle Konto gespeichert. Die Austauschdatei verwendet einen aus dem Schlüsselpaar abgeleiteten Schlüssel und AES-GCM. Ein unabhängiges Sicherheitsaudit wurde nicht durchgeführt. Bei Verlust des Profils oder Windows-Kontos können gespeicherte Pakete unlesbar werden. Die lokale Chatdatenbank bleibt unverschlüsselt.
-- Das Ausblenden der obersten Pixel ist keine automatische Geheimniserkennung. App-Titel und zugängliche Bezeichnungen können weiterhin sensible Angaben enthalten. Normale Tastaturaktionen richten sich nach dem Fokus im gewählten Fenster. Bei window_fill wird zusätzlich die Identität des Felds kontrolliert.
-- Der optionale Review-Zugang übermittelt den geprüften Text. Der konfigurierte Server kann diesen speichern oder weiterverarbeiten. Für private Projekte ausschließlich lokal arbeiten.
+## Report a vulnerability
+
+Please contact the project maintainer, [emiliaplays](https://github.com/emiliaplays), privately. If the repository's **Security** tab offers **Report a vulnerability**, use that option. Otherwise, request a private contact channel without posting exploit details or personal data in a public issue.
+
+Include the app version, Windows version, affected feature, expected behavior, observed impact and steps to reproduce with synthetic data. Never include real tokens, account details, screenshots of private windows or confidential files.
+
+## Local execution and permissions
+
+- Built-in file tools check project paths. PowerShell, the terminal, Git hooks, MCP servers and OpenCode run with your Windows account permissions. Approved programs can access files outside the project and use the network.
+- The client uses a separate inference process and a user-scoped named pipe for each model request. The desktop client handles tool approvals. Process separation alone does not isolate a command from your system.
+- Git worktrees separate file changes. Only a separately launched Windows Sandbox provides a guest environment. The generated sandbox folder contains copies of selected files. Use trusted directories and review those copies.
+- Review each MCP program's full executable path and arguments. Enabling multiple servers lets the model request tools from those servers.
+- Background tasks after exit are off by default. When enabled, the worker processes scheduled drafts and text requests without project tools. It stops when the app reopens.
+
+## Computer Use and browser access
+
+Keep the connected window visible. Check the preview and focused field before each action. Window checks cannot detect every change between approval and input. Disconnect before entering passwords, using passkeys or handling sensitive data.
+
+Masking the top of a screenshot can hide part of a window. Window titles and accessible control names may still reveal private information. Keyboard input follows the focused control. The `window_fill` tool also checks the selected field's identity.
+
+External navigation in the embedded browser is disabled by default. The navigation filter does not provide firewall protection. Use your regular browser for sensitive sign-ins. Keep secrets out of the application directory.
+
+## Stored data and sharing
+
+- Profiles share one Windows account. Treat the unencrypted SQLite database, local logs, exports and edit backups as private. Temporary chat suppresses the app's internal conversation history. Other programs may still record activity or create files.
+- Anyone on the same PC who knows a snapshot URL can read it while active. Revoke links under **Data controls**. Revocation cannot recall copies already saved.
+- Device cards contain public keys. Compare fingerprints on both devices through an independent trusted channel before pairing. The app creates a P-256 key for each profile on first use and protects the private key with Windows data protection for the current account. Transfer files use a derived key and AES-GCM. This feature has not had an independent security audit. Losing access to a profile or Windows account can make saved transfers unreadable.
+- Remote prompts and code reviews are optional. Inspect the text before confirming. The selected server may retain or process the submitted data. For confidential work, use local inference and leave external services, dictation and third-party integrations disabled.
+
+## Verify a release
+
+The preview has no automatic updater or code signature. Download the Windows archive from [GitHub Releases](https://github.com/emiliaplays/opncodex/releases) and compare its SHA-256 hash with the checksum file for the same version. The [installation guide](README.md#installation) includes the PowerShell command. A matching checksum confirms that the file matches the published bytes. It does not authenticate the publisher.

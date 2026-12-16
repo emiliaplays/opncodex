@@ -124,13 +124,13 @@ public partial class Main
         }
         var list = new ListBox { DisplayMemberPath = "Title", Margin = new Thickness(3), Foreground = ColorOf("#EEEEEE"), Background = ColorOf("#242424"), BorderThickness = new Thickness(0) };
         EnumWindows((h, _) => { GetWindowThreadProcessId(h, out var p); if (p != Environment.ProcessId && IsWindowVisible(h) && !IsIconic(h) && Caption(h) is { Length: > 0 } name) list.Items.Add(new AppWindow(h, name)); return true; }, 0);
-        var w = Child("Computer Use · Fenster auswählen", 650, 540);
+        var w = Child("Computer Use · Select a window", 650, 540);
         var panel = new DockPanel { Margin = new Thickness(16) };
         w.Content = panel;
-        var note = new TextBlock { Text = "Das Modell erhält lokale Bilder dieses Fensters bei jeder Anfrage, bis du die Verbindung trennst oder den Chat wechselst. Keine sensiblen Inhalte öffnen. Klicks und Eingaben brauchen deine Freigabe.", TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4, 4, 4, 12) };
+        var note = new TextBlock { Text = "Each request sends a screenshot of this window to the local model until you disconnect or switch chats. Keep sensitive content out of view. Clicks and keyboard input require your approval.", TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4, 4, 4, 12) };
         DockPanel.SetDock(note, Dock.Top);
         panel.Children.Add(note);
-        var ok = new Button { Content = "Fenster verbinden", Padding = new Thickness(10), Margin = new Thickness(3, 10, 3, 0) };
+        var ok = new Button { Content = "Connect window", Padding = new Thickness(10), Margin = new Thickness(3, 10, 3, 0) };
         ok.Click += (_, _) => { if (list.SelectedItem != null) w.DialogResult = true; };
         DockPanel.SetDock(ok, Dock.Bottom);
         panel.Children.Add(ok);
@@ -146,7 +146,7 @@ public partial class Main
         {
             target = app.Handle;
             GetWindowThreadProcessId(target, out pid);
-            desktop.Text = "Fenster trennen";
+            desktop.Text = "Disconnect window";
             targetInfo.Visibility = Visibility.Visible;
             targetInfo.Text = app.Title;
             targetInfo.ToolTip = app.Title;
@@ -156,7 +156,7 @@ public partial class Main
     {
         GetWindowThreadProcessId(target, out var p);
         if (target == 0 || p != pid || !IsWindowVisible(target) || IsIconic(target) || !GetWindowRect(target, out var b) || b.W < 8 || b.H < 8 || b.W > 9000 || b.H > 9000)
-            throw new IOException("Fenster nicht verfügbar. Bitte erneut verbinden.");
+            throw new IOException("Window unavailable. Reconnect to continue.");
         return b;
     }
     static BitmapSource Grab(nint h, Box b)
@@ -165,7 +165,7 @@ public partial class Main
         try
         {
             if (bmp == 0 || dc == 0 || !PrintWindow(h, dc, 2))
-                throw new IOException("Fensteraufnahme fehlgeschlagen.");
+                throw new IOException("Could not capture the window.");
             var img = Imaging.CreateBitmapSourceFromHBitmap(bmp, 0, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
             double k = Math.Min(1, 1280d / Math.Max(b.W, b.H));
             BitmapSource result = new FormatConvertedBitmap(img, PixelFormats.Bgr24, null, 0);
@@ -287,22 +287,22 @@ public partial class Main
             };
             if (name == "window_click")
             {
-                action = $"Klick auf Markierung ({x}, {y})";
+                action = $"Click the marked point ({x}, {y})";
                 events = [M(2), M(4)];
             }
             else if (name == "window_double_click")
             {
-                action = $"Doppelklick ({x}, {y})";
+                action = $"Double-click ({x}, {y})";
                 events = [M(2), M(4), M(2), M(4)];
             }
             else if (name == "window_right_click")
             {
-                action = $"Rechtsklick ({x}, {y})";
+                action = $"Right-click ({x}, {y})";
                 events = [M(8), M(16)];
             }
             else if (name == "window_hover")
             {
-                action = $"Maus bewegen ({x}, {y})";
+                action = $"Move pointer to ({x}, {y})";
                 events = [];
             }
             else
@@ -310,14 +310,14 @@ public partial class Main
                 var d = a["direction"]!.ToString();
                 if (d is not ("up" or "down"))
                     throw new IOException("Expected up or down.");
-                action = d == "up" ? "Nach oben scrollen" : "Nach unten scrollen";
+                action = d == "up" ? "Scroll up" : "Scroll down";
                 events = [M(0x800, d == "up" ? 360 : -360)];
             }
         }
         else if (name == "window_key")
         {
             string key = a["key"]!.ToString();
-            action = "Taste  ·  " + key;
+            action = "Key  ·  " + key;
             events = Keys(key);
         }
         else if (name == "window_type")
@@ -325,7 +325,7 @@ public partial class Main
             string text = a["text"]!.ToString();
             if (text.Length is 0 or > 500 || text.Any(char.IsControl))
                 throw new IOException("Single line up to 500 characters only");
-            action = "Text eingeben";
+            action = "Type text";
             events = text.SelectMany(c => new[] { K(c, false, true), K(c, true, true) }).ToArray();
             var panel = new DockPanel();
             var box = Preview(text);
@@ -360,7 +360,7 @@ public partial class Main
         if (events.Length > 0 && SendInput((uint)events.Length, events, Marshal.SizeOf<InputEvent>()) != events.Length)
             throw new IOException("Windows blocked input");
         await Task.Delay(500, ct);
-        return action + " · Eingabe gesendet. Prüfe das Ergebnis im Bild.";
+        return action + " · Input sent. Check the result in the screenshot.";
     }
 }
 

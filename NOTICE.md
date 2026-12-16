@@ -1,6 +1,6 @@
 # OpnCodex · Notices
 
-OpnCodex 0.10.0 · glitchbyemilia (Emilia Blau) · AI development assistance by codex (GPT-6.3 Astra).
+OpnCodex 0.10.1 · glitchbyemilia (Emilia Blau) · AI development assistance by codex (GPT-6.3 Astra).
 Independent project. No affiliation with OpenAI. The local preset labels are aliases and do not include proprietary model weights.
 The original client code is licensed under Apache License 2.0. See LICENSE. This distribution does not include Ollama, model weights, Git, OpenCode, the WebView2 runtime or the .NET runtime.
 

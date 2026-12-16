@@ -23,7 +23,7 @@ public partial class Main
         int maxChars = Math.Min(50000, 2 * (ctx - Math.Min(ctx / 2, limits[Level]))) - instructions.Length;
         var keep = await ContextLines(s, maxChars, Enabled("compact", true), async excerpt =>
         {
-            status.Text = "Fasse ältere Nachrichten lokal zusammen …";
+            status.Text = "Summarizing earlier messages locally…";
             var response = await Request("api/chat", new
             {
                 model = Tag,
@@ -60,7 +60,7 @@ public partial class Main
         for (int step = 0; step < 18; step++)
         {
             ct.ThrowIfCancellationRequested();
-            status.Text = "Modell lädt oder verarbeitet Kontext …   ·   " + Tag;
+            status.Text = "Loading the model or processing context…   ·   " + Tag;
             if (steering != null)
             {
                 msgs.Add(new JsonObject { ["role"] = "user", ["content"] = steering });
@@ -90,19 +90,19 @@ public partial class Main
                     throw new Exception(chunk["error"]!.ToString());
                 var msg = chunk["message"];
                 if (msg?["thinking"] != null)
-                    status.Text = "Analysiert …   ·   " + (int)watch.Elapsed.TotalSeconds + " s";
+                    status.Text = "Thinking…   ·   " + (int)watch.Elapsed.TotalSeconds + " s";
                 if (msg?["tool_calls"] is JsonArray tc)
                     foreach (var c in tc)
                         calls.Add(c!.DeepClone());
                 if (msg?["content"]?.ToString() is string content && content.Length > 0)
                 {
-                    live ??= Bubble(new("assistant", "", Display(Tag) + "  ·  Lokal"));
+                    live ??= Bubble(new("assistant", "", Display(Tag) + "  ·  Local"));
                     buf.Append(content);
                     bool follow = scroll.ScrollableHeight - scroll.VerticalOffset < 60;
                     live.AppendText(content);
                     if (follow)
                         scroll.ScrollToEnd();
-                    status.Text = "Antwort läuft …";
+                    status.Text = "Generating a response…";
                 }
                 if (chunk["done"]?.GetValue<bool>() == true)
                 {
@@ -111,22 +111,22 @@ public partial class Main
                     double rate = (chunk["eval_count"]?.GetValue<int>() ?? 0) * 1e9 / Math.Max(1L, chunk["eval_duration"]?.GetValue<long>() ?? 0);
                     speed = $"{rate:0.0} Tokens/s   ·   {watch.Elapsed.TotalSeconds:0.0} s";
                     if (chunk["done_reason"]?.ToString() == "length")
-                        speed += "   ·   Ausgabelimit erreicht";
+                        speed += "   ·   Output limit reached";
                     break;
                 }
             }
             if (!done)
-                throw new IOException("Ollama hat den Stream unterbrochen.");
+                throw new IOException("Ollama interrupted the response stream.");
             if (buf.Length > 0)
             {
-                s.Lines.Add(new("assistant", buf.ToString(), Display(Tag) + "  ·  Lokal"));
+                s.Lines.Add(new("assistant", buf.ToString(), Display(Tag) + "  ·  Local"));
                 if (live != null)
                     FormatAnswer(live);
                 Save();
             }
             if (calls.Count == 0)
             {
-                status.Text = buf.Length > 0 ? speed : "Keine Textantwort. " + speed;
+                status.Text = buf.Length > 0 ? speed : "No text response. " + speed;
                 return;
             }
             msgs.Add(new JsonObject { ["role"] = "assistant", ["content"] = buf.ToString(), ["tool_calls"] = calls });
@@ -142,7 +142,7 @@ public partial class Main
                 var fn = call!["function"]!;
                 string name = fn["name"]!.ToString();
                 var args = fn["arguments"]!.AsObject();
-                status.Text = "Werkzeug  ·  " + name;
+                status.Text = "Tool  ·  " + name;
                 TraceTurn("requested", name);
                 string result;
                 try
@@ -169,7 +169,7 @@ public partial class Main
             if (observe)
                 await Observe();
             if (msgs.Sum(x => x!["content"]!.ToString().Length) > 105000)
-                throw new Exception("Kontextgrenze für Werkzeuge erreicht. Bitte in einem neuen Schritt fortfahren.");
+                throw new Exception("Tool context limit reached. Send a new message to continue.");
         }
         throw new IOException("18 steps reached. Resume with another message.");
     }

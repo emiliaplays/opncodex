@@ -6,10 +6,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/emiliaplays/opncodex/releases/download/v0.10.0/OpnCodex-0.10.0-win-x64.zip"><strong>Download for Windows x64</strong></a>
+  <a href="https://github.com/emiliaplays/opncodex/releases/download/v0.10.1/OpnCodex-0.10.1-win-x64.zip"><strong>Download for Windows x64</strong></a>
   &nbsp; · &nbsp; <a href="#installation">Installation</a>
   &nbsp; · &nbsp; <a href="#ollama-profiles">Model profiles</a>
-  &nbsp; · &nbsp; <a href="https://github.com/emiliaplays/opncodex/releases/tag/v0.10.0">Release notes</a>
+  &nbsp; · &nbsp; <a href="https://github.com/emiliaplays/opncodex/releases/tag/v0.10.1">Release notes</a>
 </p>
 
 <picture>
@@ -18,9 +18,9 @@
   <img src="docs/screenshots/workspace.png" width="100%" alt="OpnCodex showing a sample weather project, a request to add Fahrenheit support and a three-file change summary with View changes and Undo">
 </picture>
 
-*OpnCodex 0.10.0 with a sample project. [Dark view](docs/screenshots/workspace.png) · [Light view](docs/screenshots/workspace-light.png)*
+*OpnCodex with a sample project. [Dark view](docs/screenshots/workspace.png) · [Light view](docs/screenshots/workspace-light.png)*
 
-**First public preview** · Windows x64 · WPF and .NET 10 · [Apache 2.0](LICENSE)
+**English edition · Preview 0.10.1** · Windows x64 · WPF and .NET 10 · [Apache 2.0](LICENSE)
 
 OpnCodex runs without an OpenAI account or API key. It is an independent open-source project with no affiliation with OpenAI. Astra and Sol are names for local Gemma presets. The download includes their configuration files and excludes model weights.
 
@@ -37,9 +37,11 @@ OpnCodex runs without an OpenAI account or API key. It is an independent open-so
 
 ### 2. Download and launch
 
-1. Download **[OpnCodex-0.10.0-win-x64.zip](https://github.com/emiliaplays/opncodex/releases/download/v0.10.0/OpnCodex-0.10.0-win-x64.zip)**. Choose the Windows ZIP under **Assets** if you are on the release page.
+1. Download **[OpnCodex-0.10.1-win-x64.zip](https://github.com/emiliaplays/opncodex/releases/download/v0.10.1/OpnCodex-0.10.1-win-x64.zip)**. Choose the Windows ZIP under **Assets** if you are on the release page.
 2. In File Explorer, right-click the ZIP and choose **Extract All**. Keep the DLLs and subfolders together.
-3. Open the extracted **OpnCodex-Windows** folder and run **OpnCodex.exe**.
+3. Open the extracted **OpnCodex-Windows** folder and run **OpnCodex.exe**. The offline guide is in [Start.md](Start.md).
+
+Upgrading from 0.10.0? Exit the old app and extract the new archive into a fresh folder. Existing chats and preferences stay in your Windows profile.
 
 <details>
 <summary>Verify the download with SHA-256</summary>
@@ -47,10 +49,10 @@ OpnCodex runs without an OpenAI account or API key. It is an independent open-so
 Open PowerShell in the folder containing the downloaded ZIP and run
 
 ```powershell
-Get-FileHash .\OpnCodex-0.10.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\OpnCodex-0.10.1-win-x64.zip -Algorithm SHA256
 ```
 
-Compare the full hash with the Windows entry in [OpnCodex-0.10.0-SHA256.txt](https://github.com/emiliaplays/opncodex/releases/download/v0.10.0/OpnCodex-0.10.0-SHA256.txt). The other entry covers the separately packaged source ZIP. GitHub also generates its own source archives.
+Compare the full hash with the Windows entry in [OpnCodex-0.10.1-SHA256.txt](https://github.com/emiliaplays/opncodex/releases/download/v0.10.1/OpnCodex-0.10.1-SHA256.txt). The other entry covers the separately packaged source ZIP. GitHub also generates its own source archives.
 
 </details>
 
@@ -198,14 +200,16 @@ Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.
 
 ```powershell
 dotnet publish src/OpnCodex.csproj -c Release -r win-x64 --self-contained false -o build/app
-Copy-Item README.md build/app/Start.md
+Copy-Item README.md, Start.md build/app/
 Copy-Item docs build/app/ -Recurse -Force
+New-Item -ItemType Directory -Force build/app/tests | Out-Null
+Copy-Item tests/*.txt build/app/tests/
 Copy-Item profiles build/app/ -Recurse -Force
 Copy-Item src/TerminalAssets/*-LICENSE.txt build/app
-Copy-Item LICENSE, NOTICE.md, TESTS.md, SECURITY.md, WebView2-LICENSE.txt, WebView2-NOTICE.txt build/app
+Copy-Item LICENSE, NOTICE.md, TESTS.md, SECURITY.md, CONTRIBUTING.md, WebView2-LICENSE.txt, WebView2-NOTICE.txt build/app
 ```
 
-Run `build\app\OpnCodex.exe`. The preview passed [200 integration checks](tests/results.txt) and [12 checks in Notepad and Edge](tests/real-apps.txt) across the three profiles. See [test coverage and limitations](TESTS.md) for the scope of the original run.
+Run `build\app\OpnCodex.exe`. Version 0.10.1 passed [47 English interface checks](tests/english-ui.txt). The original 0.10.0 preview passed [200 integration checks](tests/results.txt) and [12 checks in Notepad and Edge](tests/real-apps.txt) across the three profiles. See [test coverage and limitations](TESTS.md) for the scope of the original run.
 
 <details>
 <summary>Run the Windows integration suite</summary>
@@ -218,6 +222,8 @@ $env:OPN_TEST_DIR = (Resolve-Path build/test).Path
 Start-Process build/test/OpnCodex.exe -Wait
 Get-Content build/test/opn-tests.log
 ```
+
+For the 0.10.1 interface checks alone, set `$env:OPN_ENGLISH_UI = '1'` before starting the test app. This mode works without downloaded models and ends with `ENGLISH UI DONE`. Remove that variable before running the other suites.
 
 The standard run ends with `DONE`. Set `OPN_QUICK=1` for a Sol-only agent run. `OPN_PROFILE_TEST=1` creates and removes a temporary Ollama tag and tests isolated edits.
 

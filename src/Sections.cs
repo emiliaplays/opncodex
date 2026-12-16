@@ -6,7 +6,7 @@ public partial class Main
     {
         var sub = page switch
         {
-            "General" => "Set your app language and other preferences",
+            "General" => "Set your composer language and other preferences",
             "Configuration" => "Defaults for tasks that run on this computer",
             "Appearance" => "Choose the colors and fonts you see in the app",
             "Computer use" => "Manage how OpnCodex uses applications on your computer",
@@ -59,7 +59,7 @@ public partial class Main
                 Setting("Folder for chats outside projects", Pref("folder", Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "OpnCodex")), Btn("Change", () => { var d = new Microsoft.Win32.OpenFolderDialog(); if (d.ShowDialog() == true) { Set("folder", d.FolderName); Page(page); } }));
                 Pick("editor", "Default file open destination", "Open files from Outputs and Sources", "Explorer", "Notepad", "VS Code");
                 Pick("shell", "Integrated terminal shell", "The interactive shell preserves its directory and variables.", "PowerShell", "cmd.exe");
-                Pick("language", "Composer language", "Chat welcome and placeholder. Other UI is English.", "English", "Deutsch");
+                Pick("language", "Composer language", "Chat welcome and placeholder. Other UI is English.", "English", "German");
                 Switch("background", "Keep tasks running", "Minimize on close during tasks, downloads or while schedules exist. File → Exit always quits.");
                 Switch("restore", "Last item", "Restore the most recent chat when starting.", true);
                 Switch("sidePanel", "Always show outputs", "Show the right sidebar even when space is limited.", false, () => { panelVisible = Enabled("sidePanel") ? true : null; ResizeUI(null, null); });

@@ -78,6 +78,8 @@ public partial class Main
     {
         ReadDownloads();
         prefs = vault.Get<Dictionary<string, string>>("settings", profile) ?? [];
+        if (Pref("language") == "Deutsch")
+            prefs["language"] = "German";
         if (!prefs.ContainsKey("name"))
             Set("name", profile == "primary" ? Environment.UserName : "New profile");
         guard = true;

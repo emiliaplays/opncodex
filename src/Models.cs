@@ -131,7 +131,7 @@ public partial class Main
                 head += "   ✓";
             if (Enabled("fav:" + name))
                 head = "★   " + head;
-            string desc = lm != null ? Gb(lm.Bytes) + "  ·  " + lm.Quant + "  ·  " + lm.Family + (lm.Loaded ? "  ·  Loaded" : "") : "≈ " + (c?.gbApprox ?? "?") + " GB   ·   " + (c?.statusAtReview == "Zurückstellen" ? "High memory requirement" : "Not installed");
+            string desc = lm != null ? Gb(lm.Bytes) + "  ·  " + lm.Quant + "  ·  " + lm.Family + (lm.Loaded ? "  ·  Loaded" : "") : "≈ " + (c?.gbApprox ?? "?") + " GB   ·   " + (c?.statusAtReview == "Deferred" ? "High memory requirement" : "Not installed");
             if (c != null && tab != "Installed")
                 desc += "\n" + c.use;
             if (log.TryGetValue(name, out var note))

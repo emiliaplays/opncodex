@@ -93,12 +93,12 @@ public partial class Main
                 var tick = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
                 tick.Tick += (_, _) =>
                 {
-                    var modal = OwnedWindows.Cast<Window>().FirstOrDefault(w => w.IsVisible && w.Title is "Computer Use" or "Text eingeben" or "Visible control names");
+                    var modal = OwnedWindows.Cast<Window>().FirstOrDefault(w => w.IsVisible && w.Title is "Computer Use" or "Type text" or "Visible control names");
                     if (modal?.Content is not DockPanel box)
                         return;
                     var detail = box.Children.OfType<TextBlock>().First().Text;
                     var approved = accept && Ours() && (detail.Contains(nonce) || name == "window_controls");
-                    var button = box.Children.OfType<StackPanel>().Single().Children.OfType<Button>().Single(b => b.Content.ToString() == (approved ? "Einmal erlauben" : "Abbrechen"));
+                    var button = box.Children.OfType<StackPanel>().Single().Children.OfType<Button>().Single(b => b.Content.ToString() == (approved ? "Allow once" : "Cancel"));
                     Log("Approval " + name + " foreground=" + GetForegroundWindow() + " dlg=" + new System.Windows.Interop.WindowInteropHelper(modal).Handle + " expected=" + target);
                     tick.Stop();
                     button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -131,16 +131,16 @@ public partial class Main
             });
             await Act("window_type", new()
             {
-                ["text"] = "Grüße 742!"
+                ["text"] = "Café 742!"
             });
-            Check(await Value() == "Grüße 742!", "live Unicode typing and Ctrl+A");
+            Check(await Value() == "Café 742!", "live Unicode typing and Ctrl+A");
             await Act("window_key", new()
             {
                 ["key"] = "Backspace"
             });
-            Check(await Value() == "Grüße 742", "live Windows key event Backspace");
+            Check(await Value() == "Café 742", "live Windows key event Backspace");
             await Act("window_click", verify);
-            Check((await Status("result")).Contains("Verified   ·   Grüße 742"), "live mouse submits typed value");
+            Check((await Status("result")).Contains("Verified   ·   Café 742"), "live mouse submits typed value");
             var scroll = verify.DeepClone().AsObject();
             scroll["direction"] = "down";
             await Act("window_scroll", scroll);

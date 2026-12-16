@@ -1,69 +1,76 @@
-# OpnCodex 0.10.0 · Stand und Prüfgrenzen
+# OpnCodex test coverage and limitations
 
-16. Dezember 2026 · Windows x64, WPF, .NET 10, Ollama 0.40.6, RTX 3060 mit 12 GiB VRAM und 32 GB RAM. Lokale Vorabversion. Die Namen Sol und Astra stehen für lokale Gemma-Profile. Der folgende Stand aktualisiert den ursprünglichen Bauplan.
+## Version 0.10.1 — English interface and documentation
 
-| Phase | Verfügbar | Einschränkungen |
-|---|---|---|
-| P0 | Getrenntes Programm und Datenverzeichnis, JSON-Import mit Kopien und Ergebnis, ZIP-Import mit Rücknahme bei Fehler, SQLite, Quellen und Lizenz | Manueller Import. ZIP stellt Chattexte ohne Dateiverknüpfungen wieder her. Ein WPF-Projekt mit separaten Modulen. |
-| P1 | 34 Ansichten inklusive Einstellungen, Modelle, Profil und Credits. Modellkatalog, Downloads mit gespeichertem Status, Befehlsmenü, 18 änderbare Kürzel, helle und dunkle Farben, Systemmodus und Zoom | Hauptsprache Englisch. Optionaler Neustart fehlender, unterbrochener Downloads. Windows Sandbox lässt sich separat vorbereiten. Keine Isolation sämtlicher Prozesse. |
-| P2 | Chat, Entwürfe, temporäre Chats, Archiv, Verzweigung ab Antwort, Seitenchat, Profile, Kennzahlen, Export, Ereignisprotokoll, Inferenzprozess und lokale Kontextzusammenfassung | Hauptauftrag plus ein separater Textchat. Unterbrochene Aufträge manuell fortsetzen. Freigaben als Datei oder temporärer Link auf dem eigenen PC. Kein öffentlicher Profilserver. |
-| P3 | Projektwerkzeuge, Suche, Dateivergleich, Undo, Git mit einzelnen Textänderungen, Worktree-Verwaltung mit Wiederherstellungsreferenzen, GitHub-CLI-Anbindung, interaktives Terminal, Fenstersteuerung, Appshots und zwei parallele lokale Prüfer | Prüfer arbeiten lesend. PowerShell und Git laufen unter dem Windows-Konto. Zusätzlicher Editor für einzelne Dateien in separater Arbeitskopie mit Freigabe. Keine unbeaufsichtigten Desktop-Eingaben. |
-| P4 | Stdio-MCP manuell oder auf Modellanfrage mit Prüfung, Markdown-Skills, bestätigter Abschlussbefehl, Browser mit Suchanfrage und Zitaten, Notizen, Dots, lokaler Sprachdialog | Lokaler Skill-Katalog mit sechs Vorlagen und mehrere gespeicherte MCP-Programme. Kein externer Marktplatz. Spracheingabe einzeln starten und prüfen. Optionaler lokaler Hintergrundprozess für Text und Entwürfe. |
-| P5 | Mini-Eingabe, animierter Begleiter, Windows-Tresorverweis, Start von WSL und SSH, Zoom und reduzierte Bewegung | Verschlüsselte Textübergabe mit beidseitigen Gerätekarten. Kein eingehender Fernzugriff und kein eigener Passworttresor. |
-| P6 | Gespeicherte Zielprofile für eigenes Ollama mit bestätigtem Textversand und Diff-Review, lokale Kontaktfelder, Verweis auf Windows-Familieneinstellungen | Kein gehosteter Worker, kein Cloud-Browser, kein Familien- oder Alarmdienst, keine Kontoverknüpfung, keine Abo-Abrechnung und kein öffentlicher Freigabedienst. |
+This patch updates the Windows interface, model catalog, approval prompts, project documentation and offline guide. The language checks in `tests/EnglishUi.cs` use a separate test profile and require no downloaded model. They exercise the default English composer, example prompts, settings pages, catalog, preference compatibility and review buttons.
 
-## Prüfumfang
+[All 47 interface checks passed](tests/english-ui.txt) on December 17, 2026. The earlier model and live desktop results below describe **0.10.0**. They are historical evidence for that build. The English patch has its own focused checks.
 
-Die Tests in tests/Smoke.cs, tests/DesktopLive.cs, tests/RealApps.cs, tests/TestNine.cs und tests/TestTen.cs laufen mit separater Datenbank, temporärem Projekt und eigenen Testfenstern. Die Anzahl zählt einzelne Prüfungen. Die Prüfung einer Seite kontrolliert, ob der Client ihren Inhalt aufbauen und anzeigen kann. Sie deckt nicht jede Schaltfläche oder mögliche Kombination ab.
+## Version 0.10.0 — original integration run
 
-- 34 Ansichten, Filter, Konfliktprüfung für 18 Kürzel, Umschalten zwischen Dunkel und Hell, 125 Prozent App-Zoom. Sichtprüfung realer Ansichtsaufnahmen von Oberfläche und Info-Seite.
-- JSON mit gültigen und defekten Dateien, Sicherung, Duplikaterkennung, ZIP-Wiederherstellung und Rücknahme eines teilweise eingelesenen Archivs. Profildaten getrennt, Abbruchmarkierung einmalig, Verzweigung, Archiv, Entwurf und temporärer Chat.
-- Git-Repository mit Commit, weiterer Arbeitskopie und zwei getrennten Änderungen. Nur eine Änderung vorgemerkt und wieder zurückgenommen. Prüfung sauberer und geänderter Verzeichnisse. PowerShell, ConPTY mit Sitzungszustand und Beenden, WebView2 mit eingebettetem xterm.
-- Interne Dateiprüfungen, Projektgrenzen, verweigerte und erlaubte Schreibvorgänge, Neuladen gespeicherter Änderungen, Ablehnen von Undo bei fremder Bearbeitung und Wiederherstellung der ursprünglichen Bytes. Appshot eines Testfensters und Ablehnung eines inzwischen geschlossenen Fensters.
-- Eigener Stdio-MCP-Testserver mit Werkzeugliste, Aufruf, simuliertem Absturz und Sperre im Lesemodus. Offline-HTML, Kodierung einer Suchanfrage, installierte Sprachausgabe, Begleiter, fällige, pausierte und verpasste Zeitpläne sowie Abbruch eines Worker-Starts.
-- Downloadstream gegen lokalen HTTP-Testserver mit Erfolg, Fehler, defekter JSON-Antwort und Abbruch. Doppelklick, Speicherprüfung mit Testwerten und Wiedererkennung eines unterbrochenen Auftrags. Ein temporäres lokales Ollama-Profil aus Gemma 4 wurde erstellt, geprüft und unter seinem eigenen zufälligen Tag entfernt.
-- Die drei lokalen Profile mussten read_file verwenden und den unbekannten Inhalt einer Testdatei zurückgeben. Dazu kamen ein zweiter Textchat während eines Hauptlaufs, lokale Zusammenfassung eines künstlichen langen Verlaufs, zwei lokale Prüfer, Ereignisse und Nutzungswerte. Die Modelltests belegen die Funktion in diesen Fällen. Sie erlauben keinen Leistungsvergleich mit offiziellen GPT-Modellen.
-- Deaktivierte Remote-Verbindung blockiert, lokales Zielprofil gespeichert. Keine Veröffentlichung und kein Zugriff auf fremde Konten.
+On December 16, 2026 the Windows x64 test machine ran WPF on .NET 10 with Ollama 0.40.6, an RTX 3060 with 12 GiB of VRAM and 32 GB of RAM. Sol and Astra refer to local Gemma profiles.
 
-## Computer Use in Notepad und Edge
+| Suite | Result | Record |
+| --- | --- | --- |
+| General integration | 200 checks passed, ending in `DONE` | [Sanitized results](tests/results.txt) |
+| Notepad and Microsoft Edge | 12 checks passed across six tasks, ending in `REAL DONE` | [Sanitized results](tests/real-apps.txt) |
 
-In einem separaten Testlauf erhielten die drei lokalen Ollama-Profile je einen echten Notepad-Auftrag und einen Auftrag im Edge-Browser. Das Ergebnis des Laufs ist unter tests/real-apps.txt dokumentiert. Jede der sechs Aufgaben hat zwei Prüfungen. Zuerst wird der Werkzeugaufruf auf das erlaubte Ziel und den vorgegebenen Text geprüft. Danach folgt die Kontrolle der tatsächlich angekommenen Eingabe.
+The tests use a separate database, a temporary project and dedicated test windows. A page check verifies that the view can render. It does not exercise every button or combination of settings.
 
-| Lokales Profil | Notepad-Datei nach dem Speichern | Bestätigtes Edge-Feld |
-|---|---|---|
-| local-sol:6.2 | Test-Lime-721 | Lime · Test-Lime-721 |
-| local-astra:6.2 | Test-Pear-722 | Pear · Test-Pear-722 |
-| local-astra:6.3 | Test-Mint-723 | Mint · Test-Mint-723 |
+## Feature coverage
 
-- Die Programme liefen auf dem Windows-Desktop. Edge lief mit einem separaten Profil im App-Modus auf einem lokalen HTML-Formular ohne externen Versand. Notepad öffnete drei neue leere Dateien. Es stellte auch frühere Tabs wieder her. In die Nachweise wurden keine Notepad-Fensterbilder aufgenommen.
-- Jedes Modell erhielt das aktuelle Fensterbild, eine Liste der erkannten Eingabefelder und den Auftrag mit festem Testtext. Es wählte mittels window_fill das Feld und lieferte den einzugebenden Text. Die Teststeuerung erlaubte nur den erwarteten Feldindex, den exakten Text, die zugehörige Anwendung und das Testfenster. Sie bestätigte die Testdialoge. Beim Wechsel der Programme wurde die Fensteraktivierung unterstützt.
-- OpnCodex setzte den Mauszeiger, klickte, prüfte die UI-Automation-Kennung und den Tastaturfokus und sendete Windows-Tastaturereignisse. In Notepad löste der Test danach Strg+S aus und verglich die gespeicherte Datei. Die lokale Edge-Seite meldete Feld und empfangenen Wert über das Eingabeereignis im Fenstertitel zurück.
-- Dieses Ergebnis belegt die jeweilige Eingabe in beiden Anwendungen. Die drei Modelle haben weder frei navigiert noch das Speichern selbst geplant. Die Option zum Abdecken der oberen Fensterleiste wurde separat mit Testpixeln geprüft.
+| Phase | Included | Limits |
+| --- | --- | --- |
+| P0 | Standalone app and data folder, SQLite, JSON import with backups, ZIP import with rollback, source and license | Imports are manual. ZIP restores chat text without file links. The app uses a single WPF project with separate modules. |
+| P1 | 34 views, profile and credits, model catalog, download state, command menu, 18 editable shortcuts, themes and zoom | Interrupted downloads can optionally resume. Windows Sandbox requires separate preparation and launch. |
+| P2 | Chats, drafts, temporary sessions, archive, branching, side chat, metrics, export, event log, inference worker and local summaries | One main task and one side chat. Resume interrupted tasks manually. Sharing uses files or a temporary link on the same PC. |
+| P3 | File tools, search, comparisons, undo, Git hunks, worktrees, recovery references, GitHub CLI, terminal, Computer Use, Appshots and two local reviewers | Reviewers have read-only tools. Git and PowerShell run as the Windows user. Isolated edits cover one file. Desktop input requires approval. |
+| P4 | Local stdio MCP servers, six built-in skills, Markdown skills, post-task commands, browser search and quotes, notes, scheduled tasks and voice chat | No external marketplace. Start and review voice input individually. Optional background processing handles text and drafts. |
+| P5 | Mini window, animated companion, Windows Credential Manager link, WSL, SSH, scaling, reduced motion and encrypted chat transfers | Pair devices on both sides. No inbound remote control or built-in password vault. |
+| P6 | User-configured Ollama endpoints, remote text and diff review, local contact fields and Windows family settings | No hosted worker, cloud browser, family monitoring, emergency notifications, account linking, subscription billing or public sharing service. |
 
-## Weiterer Computer-Use-Test unter Windows
+## Integration checks
 
-Der Test lief gegen eine eigene Windows-Anwendung in einem separaten Prozess mit zufälliger Kennung. Der Test-Runner wurde zunächst in den Vordergrund geholt. Ein vorangegangener Versuch scheiterte am fehlenden Fokus. Der Schutz brach die Aktion ab. Die Teststeuerung prüfte Prozess, Fenster und Zielkennung und beantwortete die Testdialoge. Im ausgelieferten Build ist diese Steuerung ausgeschlossen.
+- **Interface.** Rendered all 34 views, filtered settings, checked conflicts across 18 shortcuts, switched themes and tested 125% zoom. Inspected screenshots of the app and About page.
+- **Storage.** Imported valid and broken JSON, checked backup and duplicate detection, restored a ZIP and rolled back a partially read archive. Tested separate profiles, interrupted-run markers, branching, archiving, drafts and temporary chat.
+- **Git and terminal.** Created a repository, commit, worktree and two separate changes. Staged and unstaged a single hunk. Checked clean and modified directories, PowerShell, ConPTY session state and shutdown, and xterm in WebView2.
+- **File tools.** Checked project boundaries, denied and approved writes, reloaded edits, refused undo after an external edit and restored original bytes. Captured a test window and rejected a closed target.
+- **Extensions.** Used a local stdio MCP server to list and call tools, simulate a crash and check read-only restrictions. Tested multiple server entries, tool routing and revocation. Checked local HTML, search query encoding, installed speech synthesis and the desktop companion.
+- **Models.** Streamed downloads from a local HTTP fixture with success, failure, malformed JSON and cancellation. Tested duplicate starts, simulated disk space, interrupted jobs and retry. Created, inspected and removed a temporary Gemma 4 tag.
+- **Inference.** Each profile used `read_file` to retrieve unknown text from a fixture. Tests also covered a side chat during a main run, a long synthetic history, local summaries, two reviewers, event records and usage counters. These checks do not establish parity with any hosted GPT model.
+- **Sharing.** Checked escaped HTML, real IPv4 loopback requests, invalid paths, response headers, expiry and revocation. Tested two profiles, key reopening, encrypted exchange, a wrong recipient, a revoked sender and a modified file on one PC.
+- **Remote requests.** Blocked disabled connections and unsuitable server addresses. Saved a local endpoint and verified the JSON received by a loopback test server. No external accounts were used.
+- **Isolation.** Checked the generated WSB file, network and clipboard settings, read-only mapping and selected files. Windows Sandbox was unavailable on the test PC. Removed and restored a clean temporary worktree using a recovery reference, protected a modified copy and rejected ambiguous replacements. A model edited only the test worktree after two approvals.
+- **Scheduling.** Tested due, paused and missed schedules, cancelled worker startup, background mode on and off, duplicate claims and direct local generation through the worker routine.
 
-- OpnCodex sendete mit der normalen Computer-Use-Routine echte Windows-Ereignisse. Das Testprogramm zählte Mausklicks, Tasten, Radbewegungen und Doppelklicks. Die Kontrolle des Feldinhalts erfolgte über Windows UI Automation.
-- Eingabefeld angeklickt, Strg+A gedrückt, „Grüße 742!“ getippt, mit Backspace das letzte Zeichen entfernt und Verify angeklickt. Die Anwendung bestätigte „Grüße 742“. Danach wurden Scrollen, Rechtsklick, Doppelklick und Hover überprüft.
-- Für den Modelltest bekam local-sol:6.2 zusätzlich zum Bild die zugänglichen Bedienelemente mit ihren Koordinaten. Der Test ließ nur einen Klick im bekannten Bereich des Verify-Buttons zu. Das Modell lieferte einen gültigen Werkzeugaufruf. Der Klickzähler stieg auf fünf. Die übrigen Aktionen waren vorgegebene Testschritte. Eine rein visuelle Zielerkennung ohne Bedienelementliste wurde nicht gemessen.
-- Bei einer abgelehnten Freigabe und einer Trennung direkt nach der Freigabe blieb der Zähler unverändert. Tests mit einer echten Passwort- oder Anmeldemaske wurden bewusst ausgelassen.
+## Computer Use in Notepad and Edge
 
-## Neue Integrationsprüfungen
+Each profile completed one Notepad task and one Edge task. Each task had two checks. The first verified the exact target and text in the proposed tool call. The second checked what the application received.
 
-- Zwei getrennte Testprofile, erneutes Öffnen des Geräteschlüssels, verschlüsselte Übergabe, falscher Empfänger, widerrufener Absender und manipulierte Datei. Kein zweiter physischer PC beteiligt.
-- Maskierte und unveränderte Pixel, Ablehnung nicht freigegebener Feldnummern, Ablehnung ungeeigneter Serveradressen und tatsächliche Übertragung an einen lokalen Testserver mit Kontrolle des empfangenen JSON-Inhalts.
+| Profile | Saved Notepad text | Edge field and value |
+| --- | --- | --- |
+| `local-sol:6.2` | Test-Lime-721 | Lime · Test-Lime-721 |
+| `local-astra:6.2` | Test-Pear-722 | Pear · Test-Pear-722 |
+| `local-astra:6.3` | Test-Mint-723 | Mint · Test-Mint-723 |
 
-- Aktive HTML-Inhalte als Text maskiert. Den lokalen HTTP-Link wirklich abgerufen, falsche URL, Widerruf, Ablauf und Antwortheader geprüft. Der Server lauscht nur auf der IPv4-Loopback-Adresse.
-- Mehrere MCP-Einträge mit Testserver, werkzeugbezogene Zuordnung und Entzug der Freigabe. Katalog und Download-Wiederanlauf mit Testdaten geprüft.
-- WSB-Datei erstellt, Netzwerkeinstellung, Zwischenablage, nur lesbare Zuordnung und Auswahl der Kopien geprüft. Windows Sandbox ist auf dem Testrechner nicht installiert.
-- Saubere temporäre Git-Arbeitskopie entfernt und aus einer Sicherungsreferenz wiederhergestellt. Geänderte Kopie vor Entfernung geschützt. Konflikt und Mehrdeutigkeit der vorgeschlagenen Ersetzung abgefangen. Ein lokaler Modellauftrag änderte ausschließlich die Testkopie nach zwei Testfreigaben.
-- Geplante Aufgaben mit ausgeschaltetem und eingeschaltetem Hintergrundmodus, Schutz vor doppelter Übernahme und lokale Textgenerierung direkt über die Verarbeitungsroutine des Workers geprüft.
+Edge used an isolated profile in app mode with a local form and no external submission. Notepad opened three empty files and also restored previous tabs. The records exclude screenshots of Notepad.
 
-## Nicht live geprüft
+Each model received a window image, a list of editable controls and a prescribed text value. It selected a field and supplied the text through `window_fill`. The test harness accepted only the expected application, window, field index and exact text. It handled test confirmations and received help activating windows during application switches.
 
-Großer Registry-Download und Wiederaufnahme nach einem echten Neustart, physisch volles Laufwerk, produktive Updates, echte Git-Pushes, entfernte PRs, produktive Worktree-Bereinigung außerhalb des Testprojekts, fremde MCP-Server, SSH, WSL, Remote-Ollama, externe Websuche, Mikrofon, weitere Drittanwendungen über Notepad und Edge hinaus, Start des optionalen Dot-Prozesses beim Beenden, Sandbox-Gastsitzung, zweites Windows-Konto, mehrere Monitore und Windows-DPI-Wechsel. 125 Prozent App-Zoom und die Prüfung eines geschlossenen Fensters erfassen davon nur Teilaspekte. Die App besitzt keine vollständige Codex-Funktionsgleichheit.
+OpnCodex moved the pointer, clicked, checked the UI Automation identifier and keyboard focus, and sent Windows keyboard events. The test harness pressed Ctrl+S in Notepad and compared the saved file. The Edge form reported the selected field and value through its window title.
 
-## Ergebnis
+These tests demonstrate targeted input. The models did not plan the save step or navigate freely. Capture masking and rejection of unapproved field numbers were checked separately.
 
-Die allgemeine Testsuite endete mit DONE und 200 bestandenen Einzelprüfungen. Der separate Anwendungstest endete mit REAL DONE und 12 bestandenen Einzelprüfungen für sechs Aufgaben. Bereinigte Protokolle stehen unter tests/results.txt und tests/real-apps.txt.
+## Additional desktop fixture
+
+A separate Windows process hosted a target with a random identifier. An initial attempt stopped safely when the window lacked focus. The runner was then brought to the foreground. The test harness verified the process, window and target identifier before answering test dialogs. The release build excludes this harness.
+
+- The production input routine sent Windows mouse and keyboard events. The test checked Unicode typing, Ctrl+A, Backspace, submission, scrolling, right-click, double-click and hover. Windows UI Automation verified the final field value.
+- Sol 6.2 received the window image and accessible controls with coordinates. The test allowed one model-requested click inside the known Verify button area. The counter reached five. Other actions were scripted. Image-only target recognition was outside the test scope.
+- A denied action and a disconnect immediately after approval left the count unchanged. No real password or sign-in forms were used.
+
+## Outside the live test scope
+
+The original run did not cover large registry downloads across a restart, a physically full disk, production model updates, real Git pushes from the app, remote pull requests, cleanup outside the test repository, third-party MCP servers, SSH, WSL, external Ollama, web search, microphone input, additional desktop apps, background worker startup on exit, a live Sandbox guest, a second Windows account, multiple monitors or Windows DPI changes.
+
+See the [build and test instructions](README.md#build-and-test) to reproduce the checks.

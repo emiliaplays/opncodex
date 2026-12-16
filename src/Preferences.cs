@@ -6,36 +6,36 @@ public partial class Main
 {
     static readonly (string group, string page, string keywords)[] pages = [
      ("Profile","Profile","name avatar usage activity showcase"),
-  ("Account","Account","Name, Nutzerkennung, E-Mail, Plan, Altersgruppe, Builder-Profil, Löschen."),
-  ("Account","Parental controls","Familienkonten verknüpfen, Mitglieder hinzufügen und Regeln setzen."),
-  ("Account","Trusted contact","Kontakt hinzufügen, Einwilligung und mögliche Benachrichtigung."),
-  ("Account","Safety & wellbeing","Zusätzlichen Schutz für sensible Inhalte aktivieren."),
-  ("Account","Usage & billing","Verbrauch, Plan, Limits, Verlauf, Reset und Planwechsel."),
-  ("App","General","Standardrechte, Vollzugriff, Chatordner, Editor, Shell, Sprache, Startseite, Vollansicht, Autostart und Autoarchiv."),
-  ("App","Appearance","Darstellungsstil, System, Hell, Dunkel, Preset, Akzent, Hintergrund, Text, App-Schrift und erweiterte Werte."),
-  ("App","Notifications","Abschluss, Freigabe, Rückfrage, Dot, Ton und dienstbezogene Benachrichtigungen zu Aufgaben, Gruppen, Gesundheit, Bibliothek und Neuigkeiten."),
-  ("App","Voice","Mikrofon, Sprache, Stimme, Chat-Hotkey, Diktat, globaler Hotkey, Einzeltipp, Live-Text, Lautstärkeabsenkung und Verlauf."),
-  ("App","Configuration","Lokal oder Cloud, Geltungsbereich, config.toml, Freigaben, Sandbox, Websuche, Ausgabedetail, Zusammenfassung, Laufzeitwerkzeuge und Diagnose."),
-  ("App","Personalization","Chat- und Codex-Erinnerungen, Übersicht, Werkzeug-Chats, Löschung, Schreibstil, Anweisungen und Referenzfoto."),
-  ("App","Mini & Pets","Mini-Fenster, Begleiter anzeigen, Galerie, Erstellen, Alt+Win+P."),
-  ("App","Keyboard shortcuts","Suche, Kategorien, Enter-Verhalten, neuer oder temporärer Chat, eigener Chat, Seitenchat, Verzweigen, Senden, Hintergrund, Warteschlange und Steuern."),
-  ("Data & Privacy","Import","Andere KI-Apps, Inhalt auswählen, Import anpassen und automatischen Abgleich pausieren."),
-  ("Data & Privacy","Archived chats","Leere Archivansicht und Wiederherstellen."),
-  ("Data & Privacy","Device storage","Gerätespeicher, Chats, Worktrees, Visualisierungen, sonstige Daten, Ordner, Unteragenten und Bereinigung."),
-  ("Data & Privacy","Data controls","Freigabelinks, Modellverbesserung, Netzwerk, Umgebung zurücksetzen, Kontaktdaten, Archiv, alle Chats löschen und Export."),
-  ("Integrations","Plugins","Apps, MCPs, Skills, Suche, Verzeichnis, Hinzufügen und installierte Einträge."),
-  ("Integrations","Passwords","Standardspeicher, Suche, 1Password einrichten, aktualisieren und gespeicherte Anmeldungen."),
-  ("Integrations","Computer use","Dauerhaft erlaubte Apps, Chrome, Edge, Excel, Word und allgemeine App-Steuerung."),
-  ("Integrations","Appshots","Aktives Fenster, Bild und Text, beide Alt-Tasten, Ziel und Aufnahmeton."),
-  ("Integrations","Browser","Integrierter Browser, Web- und lokale Links, vollständige URL, Verlauf, Cache, Anmerkungen, CAPTCHA, Autofill und Import."),
-  ("Integrations","Cloud computer","Arbeits-Cookies, Websitefreigaben, Vorgaben und Ausnahmen."),
-  ("Coding","Hooks","Ereignisaktionen aus Konfiguration und Plugins, Leerzustand."),
-  ("Coding","Model Providers","Integrierter Provider und weitere Gateways hinzufügen."),
-  ("Coding","Connections","Diesen PC kontrollieren, andere Geräte, SSH, WSL, erlaubte Geräte, Kopplung und Wachhalten."),
-  ("Coding","Codex Cloud","Umgebung suchen, anlegen, Repository, Werkzeuge, Einstellungen und persönlicher Tresor."),
-  ("Coding","Code Review","Voreinstellungen, Review-Agent, Navigation, Repository-Auswahl, automatischer PR-Start, gründlicher Durchlauf und Credits."),
-  ("Coding","Git","Branch-Präfix, Merge-Methode, Force-with-lease, Entwurfs-PR, Inline- oder separater Review, Commit- und PR-Vorgaben."),
-  ("Coding","Worktrees","Allgemein, Umgebungen, Wurzel, vorheriges Fetch, automatische Bereinigung, Sicherung, Anzahl und Rückfrage."),
+  ("Account","Account","Manage your local name, handle, email and profile details."),
+  ("Account","Parental controls","Open Windows family settings and review local project permissions."),
+  ("Account","Trusted contact","Store a contact name and address on this device."),
+  ("Account","Safety & wellbeing","Choose content preferences and control access to commands and windows."),
+  ("Account","Usage & billing","View model calls, token counts and local usage history."),
+  ("App","General","Set default permissions, chat behavior, editor, shell and composer language."),
+  ("App","Appearance","Choose a theme, accent color, interface font and scale."),
+  ("App","Notifications","Choose which tasks, approvals and reminders trigger a notification or sound."),
+  ("App","Voice","Set up speech recognition, dictation and spoken replies."),
+  ("App","Configuration","Configure approvals, context summaries, local tools and independent reviews."),
+  ("App","Personalization","Customize model instructions, writing style and local memory."),
+  ("App","Mini & Pets","Configure the mini window and desktop companion."),
+  ("App","Keyboard shortcuts","Search shortcuts and change how you send, queue and navigate chats."),
+  ("Data & Privacy","Import","Import previous chats from JSON files or an OpnCodex ZIP archive."),
+  ("Data & Privacy","Archived chats","Find and restore archived conversations."),
+  ("Data & Privacy","Device storage","Review storage used by chats, worktrees and other local files."),
+  ("Data & Privacy","Data controls","Manage shared links, downloads, exports and chat deletion."),
+  ("Integrations","Plugins","Browse skills and configure local MCP servers."),
+  ("Integrations","Passwords","Open Windows credential settings to manage saved sign-ins."),
+  ("Integrations","Computer use","Choose a window, control inputs and review accessible text."),
+  ("Integrations","Appshots","Capture a window image for the next message."),
+  ("Integrations","Browser","Manage local previews, external links, history and browser data."),
+  ("Integrations","Cloud computer","Review remote browsing options and limitations."),
+  ("Coding","Hooks","Choose a command to review after a project task."),
+  ("Coding","Model Providers","Check the local Ollama service and configure optional remote connections."),
+  ("Coding","Connections","Connect through SSH or WSL and pair devices for offline chat transfers."),
+  ("Coding","Codex Cloud","Configure your own Ollama server for approved text requests."),
+  ("Coding","Code Review","Review changes in a repository with a local or remote model."),
+  ("Coding","Git","Manage branches, commits and pull request preferences."),
+  ("Coding","Worktrees","Configure separate working copies, backups and cleanup."),
   ("Coding","Models","models ollama download install delete profile standard"),
   ("Coding","Automations","schedule tasks reminders"),
   ("Info","About OpnCodex","credits developers version info glitchbyemilia")
@@ -174,8 +174,8 @@ public partial class Main
             "Green" => "#24956A",
             _ => "#0089FF"
         });
-        questionTitle.Text = Pref("language") == "Deutsch" ? "Woran arbeiten wir?" : "What are we working on?";
-        hint.Text = Pref("language") == "Deutsch" ? "Frag OpnCodex …" : "Ask OpnCodex anything";
+        questionTitle.Text = Pref("language") == "German" ? "Woran arbeiten wir?" : "What are we working on?";
+        hint.Text = Pref("language") == "German" ? "Frag OpnCodex …" : "Ask OpnCodex anything";
     }
     void OpenPrefs(object sender, RoutedEventArgs e) => Page(Pref("lastPage", "General"));
     void Back(object? sender = null, RoutedEventArgs? e = null)
@@ -316,7 +316,7 @@ public partial class Main
         var title = Txt("OpnCodex", 30, "#FAFAFA", true);
         title.HorizontalAlignment = HorizontalAlignment.Center;
         badge.Children.Add(title);
-        badge.Children.Add(Txt("0.10.0    ·    Windows x64    ·    Ollama", 13, "#BDBDBD"));
+        badge.Children.Add(Txt("0.10.1    ·    Windows x64    ·    Ollama", 13, "#BDBDBD"));
         body.Children.Add(Tile(badge));
         Section("Developers");
         Setting("glitchbyemilia (Emilia Blau)", "Developer  ·  Project lead");

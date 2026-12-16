@@ -26,6 +26,12 @@ public partial class Main
         try
         {
             timer.Stop();
+            if (Environment.GetEnvironmentVariable("OPN_ENGLISH_UI") == "1")
+            {
+                EnglishUi();
+                Log("ENGLISH UI DONE");
+                return;
+            }
             if (Environment.GetEnvironmentVariable("OPN_REAL_APPS") == "1")
             {
                 await RealApps();
@@ -82,7 +88,7 @@ public partial class Main
             NewChat(null, null);
             var sample = Path.Combine(home, "legacy");
             Directory.CreateDirectory(sample);
-            var old = new Session { Model = 0, Lines = [new("user", "Test", "Du")] };
+            var old = new Session { Model = 0, Lines = [new("user", "Test", "You")] };
             File.WriteAllText(Path.Combine(sample, "old.json"), JsonSerializer.Serialize(old));
             File.WriteAllText(Path.Combine(sample, "broken.json"), "{");
             Check(ImportLegacy(sample) == "1 imported · 0 duplicates · 1 invalid", "legacy import");
@@ -426,7 +432,7 @@ public partial class Main
         agent.IsChecked = true;
         void Decide(bool value)
         {
-            Dispatcher.BeginInvoke(() => { var modal = OwnedWindows.Cast<Window>().Single(w => w.Title == "Datei schreiben" && w.IsVisible); modal.DialogResult = value; });
+            Dispatcher.BeginInvoke(() => { var modal = OwnedWindows.Cast<Window>().Single(w => w.Title == "Write file" && w.IsVisible); modal.DialogResult = value; });
         }
         var a = new JsonObject { ["path"] = "review-test.txt", ["content"] = "original" };
         Decide(false);

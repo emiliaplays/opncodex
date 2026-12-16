@@ -34,7 +34,7 @@ public partial class Main
             throw new Exception("ambiguous edit");
         }
         catch (IOException) { Check(true, "ambiguous worker edit rejected"); }
-        var html = SnapshotPage("<script>", [("QA", "Grüße </section><script>1</script>")]);
+        var html = SnapshotPage("<script>", [("QA", "Café </section><script>1</script>")]);
         Check(!html.Contains("<script>") && html.Contains("&lt;script&gt;"), "snapshot escapes active HTML");
         using var client = new HttpClient(new HttpClientHandler { UseProxy = false }) { Timeout = TimeSpan.FromSeconds(4) };
         using var link = new LocalSnapshot("Test", html, TimeSpan.FromSeconds(20));
