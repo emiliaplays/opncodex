@@ -1,150 +1,216 @@
-# OpnCodex 0.10.0
+<h1 align="center">OpnCodex</h1>
 
-OpnCodex ist ein unabhängiger Windows-Client für lokale Ollama-Modelle. Du kannst im Chat an einem Projekt arbeiten, Änderungen in Git prüfen und nach Freigabe mit Maus und Tastatur ein ausgewähltes Fenster bedienen. OpnCodex läuft ohne Anmeldung und ist keine offizielle OpenAI-App.
+<p align="center">
+  <strong>A Windows coding assistant powered by your local Ollama models</strong><br>
+  Ask questions about a project, inspect file changes and guide desktop apps from one chat.
+</p>
 
-**[Windows x64 herunterladen · Vorabversion 0.10.0](https://github.com/emiliaplays/opncodex/releases/tag/v0.10.0)** · [Sicherheit](SECURITY.md) · [Tests und Grenzen](TESTS.md) · [Mitwirken](CONTRIBUTING.md)
+<p align="center">
+  <a href="https://github.com/emiliaplays/opncodex/releases/download/v0.10.0/OpnCodex-0.10.0-win-x64.zip"><strong>Download for Windows x64</strong></a>
+  &nbsp; · &nbsp; <a href="#installation">Installation</a>
+  &nbsp; · &nbsp; <a href="#ollama-profiles">Model profiles</a>
+  &nbsp; · &nbsp; <a href="https://github.com/emiliaplays/opncodex/releases/tag/v0.10.0">Release notes</a>
+</p>
 
-## Entwickler
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/workspace.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/workspace-light.png">
+  <img src="docs/screenshots/workspace.png" width="100%" alt="OpnCodex showing a sample weather project, a request to add Fahrenheit support and a three-file change summary with View changes and Undo">
+</picture>
 
-- glitchbyemilia (Emilia Blau) · Entwicklung und Projektleitung
-- codex (GPT-6.3 Astra) · KI-Entwicklungsassistenz
+*OpnCodex 0.10.0 with a sample project. [Dark view](docs/screenshots/workspace.png) · [Light view](docs/screenshots/workspace-light.png)*
 
-Die Credits stehen im Programm unter Help → About OpnCodex und unten im Einstellungsmenü.
+**First public preview** · Windows x64 · WPF and .NET 10 · [Apache 2.0](LICENSE)
 
-## Start
+OpnCodex runs without an OpenAI account or API key. It is an independent open-source project with no affiliation with OpenAI. Astra and Sol are names for local Gemma presets. The download includes their configuration files and excludes model weights.
 
-1. Windows x64, .NET 10 Desktop Runtime und Ollama werden benötigt. WebView2 Runtime ist für das interaktive Terminal und den eingebauten Browser erforderlich. Git für Windows, PowerShell, SSH, WSL und OpenCode werden je nach Funktion aufgerufen.
-2. `OpnCodex-0.10.0-win-x64.zip` vollständig entpacken und `OpnCodex.exe` starten. Bei einem zweiten Start bitte das bereits geöffnete Fenster verwenden.
-3. Einstellungen mit Strg+Komma öffnen. Unter Coding → Models zeigt Installed die tatsächlichen lokalen Tags. Discover bietet Downloads an. Die App startet eigenständig und erfordert keine Anmeldung. Sie ändert keine OpenAI- oder Codex-Anmeldedaten.
-4. Unten rechts ein installiertes Modell auswählen oder die [optionalen Profile](#modelle) einrichten. Über Open project einen vertrauenswürdigen Ordner wählen. Zum Einstieg eine Frage stellen, etwa „Welche Dateien gehören zu diesem Projekt?“. Für reinen Chat den Projektzugriff ausschalten.
+## Installation
 
-## Neu in 0.10.0
+### 1. Prepare Windows
 
-### Eingabefelder mit Computer Use bedienen
+| Component | When you need it |
+| --- | --- |
+| [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) | Required to run the app. Under **.NET Desktop Runtime**, choose the **Windows x64** installer. |
+| [Ollama for Windows](https://ollama.com/download/windows) | Required for local chat. Install it and start Ollama. |
+| [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) | Required for the embedded browser and interactive terminal. If missing, use the Evergreen Bootstrapper. |
+| [Git for Windows](https://git-scm.com/download/win) | Required for Git operations, diffs and worktrees. Pull requests also require an authenticated [GitHub CLI](https://cli.github.com/). |
 
-Unter Settings → Computer use die Option Accessible text einschalten und ein Fenster verbinden. Über den Fensternamen links die Vorschau öffnen. Controls liest zugängliche Elemente nach Prüfung ein. Ein erkanntes Feld im Auswahlmenü wählen, eine Zeile Text eingeben und Fill field verwenden. Klick und Tastatureingabe werden getrennt geprüft. Das Modell kann diese Funktion nach window_controls über window_fill anfordern.
+### 2. Download and launch
 
-In einem leeren Testdokument kannst du zum Beispiel schreiben „Ermittle die Eingabefelder und trage in das Dokument mit window_fill den Text Test 123 ein.“ OpnCodex prüft vor der Eingabe erneut, ob derselbe Steuerelementbezeichner am erwarteten Ort den Fokus hat. Bei einer Änderung erneut Controls verwenden. Die Texteingabe ersetzt vorhandenen Inhalt nur dann, wenn dieser markiert war. In dieser Version sind bis zu 500 Zeichen ohne Zeilenumbruch erlaubt.
+1. Download **[OpnCodex-0.10.0-win-x64.zip](https://github.com/emiliaplays/opncodex/releases/download/v0.10.0/OpnCodex-0.10.0-win-x64.zip)**. Choose the Windows ZIP under **Assets** if you are on the release page.
+2. In File Explorer, right-click the ZIP and choose **Extract All**. Keep the DLLs and subfolders together.
+3. Open the extracted **OpnCodex-Windows** folder and run **OpnCodex.exe**.
 
-Hide top of capture deckt die oberen 48, 96 oder 144 Pixel des skalierten Fensterbildes ab. Aktionen mit Mauskoordinaten sind dort gesperrt. Die Option betrifft auch Appshots über die Fensterwahl. Sie kann Tabtitel verdecken. Vor dem Senden die Vorschau und freizugebende Namen prüfen. Die Option filtert weder sämtliche Metadaten noch alle Tastatureingaben.
+<details>
+<summary>Verify the download with SHA-256</summary>
 
-### Geräte offline koppeln
+Open PowerShell in the folder containing the downloaded ZIP and run
 
-1. Auf beiden Windows-PCs unter Connections die öffentliche Karte des eigenen Profils exportieren und die Dateien zwischen den Geräten austauschen.
-2. Auf jedem Gerät über Pair die Gegenkarte auswählen. Den angezeigten Fingerabdruck über einen getrennten, vertrauenswürdigen Weg vergleichen. Erst danach einen lokalen Namen vergeben.
-3. Einen gespeicherten Chat auswählen. Unter Connections → Export chat den Text prüfen und als verschlüsselte .opnchat-Datei speichern. Die Übertragung der Datei erfolgt manuell.
-4. Über Open file auf der Gegenseite als Text ansehen. Die App startet keine Programme und erteilt keine Fernsteuerungsrechte. Unpair entfernt das Gerät aus der Liste akzeptierter Absender. Bereits ausgehändigte Kopien bleiben beim Empfänger.
+```powershell
+Get-FileHash .\OpnCodex-0.10.0-win-x64.zip -Algorithm SHA256
+```
 
-### Eigener Review-Server
+Compare the full hash with the Windows entry in [OpnCodex-0.10.0-SHA256.txt](https://github.com/emiliaplays/opncodex/releases/download/v0.10.0/OpnCodex-0.10.0-SHA256.txt). The other entry covers the separately packaged source ZIP. GitHub also generates its own source archives.
 
-Unter Codex Cloud ein eigenes Ollama-Ziel konfigurieren und externe Aufträge erlauben. Unter Code Review → Own Ollama reviewer den Diff gegen HEAD auswählen. Der Text ist auf 25.500 Zeichen Diff begrenzt. Er kann vertrauliche Daten enthalten. Vor dem Senden prüfen und bearbeiten. Erst die zweite Freigabe übermittelt den sichtbaren Text an den oben genannten Server. Dessen Antwort wird als Text angezeigt.
+</details>
 
-## Weitere Funktionen seit 0.9.0
+### 3. Choose a model
 
-| Einstieg | Funktion |
-|---|---|
-| Computer Use | Sichtbares Fenster nach Titel filtern und verbinden. Den Fensternamen unter „Fenster trennen“ anklicken, um die Vorschau zu öffnen. |
-| Computer use → Accessible text | Gibt nach Prüfung zugängliche Namen und Mittelpunkte in Bildkoordinaten an das Modell weiter. |
-| Configuration → Isolated edits | Ein lokaler Modellaufruf schlägt eine Alternative für eine Datei vor. Vor dem Anlegen der Git-Arbeitskopie und vor dem Schreiben ist je eine Freigabe erforderlich. |
-| Plugins | Sechs integrierte Skills, Vorschau, Suche, eigene Markdown-Dateien und mehrere gespeicherte MCP-Programme. |
-| Chatmenü → Share snapshot oder Profile → Share | Vorschau, eigenständige HTML-Datei oder zeitlich begrenzter Link für diesen PC. |
-| Data controls | Links widerrufen oder automatisches Fortsetzen unterbrochener Modelldownloads aktivieren. Vorhandene Tags und abgebrochene Downloads werden übersprungen. |
-| Automations → Continue Dots after exit | Optionaler lokaler Hintergrundprozess für das aktive Profil. Ohne Autostart oder Systemdienst. |
-| General → Windows Sandbox | Projektdateien für eine eigene schreibgeschützte Gastumgebung vorbereiten. |
+Press **Ctrl+M** to open **Settings → Coding → Models**.
 
-### Computer Use
+- **Already have a model?** Open **Installed** and click **Use** next to a chat model.
+- **Starting from scratch?** Pick a model in **Discover** and click **Download**. You can also use **+ Tag** to enter a library tag such as `gemma4:e4b`. Check the model license, size and available memory first. Follow progress under **Downloads**, then return to **Installed**.
+- **Want the tested presets?** Follow the [Ollama profile instructions](#ollama-profiles) below. Other local chat models work without these profiles.
 
-In der Vorschau zuerst die Aktion und dann den Punkt wählen. Verfügbar sind Links-, Doppel- und Rechtsklick, Mausbewegung und Scrollen in beide Richtungen. Über das Textfeld lassen sich einzeilige Eingaben testen. Refresh aktualisiert das Bild. Die Vorschau sendet selbst keine Modellanfrage. Das Modell kann diese Werkzeuge bei verbundenem Fenster im Hauptchat anfordern. Jede Eingabe separat prüfen. Ein veralteter Dialog, ein geändertes Fenster oder fehlender Fokus können eine Aktion abbrechen. Die Aufnahme ist keine Garantie für einen unveränderten Fensterinhalt. Vor Anmeldungen und privaten Eingaben trennen.
+Use **••• → Set as default** for new chats. Existing chats remember their own selection. Choose a tool-capable model for project tasks. For Computer Use, choose one that also supports images.
 
-### Isolierte Bearbeitung
+### 4. Try your first task
 
-Im Stammverzeichnis eines Git-Projekts nach Aktivierung beispielsweise „Erstelle in einer separaten Arbeitskopie mit isolated_edit eine Alternative für README.md, die den Startbefehl erklärt“ eingeben. Die Datei muss dem eingecheckten Stand entsprechen und darf höchstens 14.000 Zeichen enthalten. Die Aufgabe erzeugt einen eigenen Chat. Dort lassen sich Diff und Undo prüfen. Bei Abbruch nach dem Anlegen bleibt die Arbeitskopie zur Kontrolle bestehen. Die App führt keine automatische Zusammenführung durch.
+Press **Ctrl+O** and choose a trusted project folder. Start with a question that leaves your files untouched.
 
-Windows Sandbox ist eine getrennte manuelle Option. Export erzeugt unter dem lokalen Datenordner in sandbox eine Session.wsb und Kopien der ausgewählten Dateien. Die Konfiguration bindet diese unter C:\Work schreibgeschützt ein und deaktiviert Netzwerk und Zwischenablage. Für den Start wird die Windows-Sandbox-Komponente benötigt. Der gespeicherte Hostpfad gilt für diesen PC. Die normalen Werkzeuge bleiben im Windows-Benutzerkonto. [Microsoft-Dokumentation zur WSB-Konfiguration](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file).
+> Find the entry point, explain how to run this project and tell me which file to read first. Leave the files unchanged.
 
-### Datenfreigabe
+Then try a small edit with **Ask before edits** enabled. Review the request before approving it. Select **View changes** in the response to compare the files. **Undo** applies to the most recent built-in file edit. Shell commands and Git operations have separate effects.
 
-Der lokale Link ist 15 Minuten gültig. Er ist mit einem zufälligen Pfad nur unter 127.0.0.1 abrufbar. Wer auf dem PC den Link besitzt, kann die Momentaufnahme bis zum Widerruf, Ablauf, Profilwechsel oder Beenden der App lesen. Bereits gespeicherte Kopien bleiben erhalten. Chattexte können Dateiinhalte enthalten. Es findet kein Upload statt. Für die Weitergabe an andere Personen die HTML-Datei vorab prüfen.
+## Inside the app
 
-## Weitere Bedienfunktionen
+| [![Computer Use settings showing input approval, capture masking and accessible text](docs/screenshots/computer-use.png)](docs/screenshots/computer-use.png) | [![Appearance settings showing the light theme, accent, font, interface scale and reduced motion](docs/screenshots/appearance.png)](docs/screenshots/appearance.png) |
+| --- | --- |
+| **Computer Use** · Pick one window, mask the top of its preview and review input requests. | **Appearance** · Choose a theme, change the font and scale, or reduce motion. |
 
-| Einstieg | Funktion |
-|---|---|
-| Strg+Umschalt+K | Befehle und Einstellungen durchsuchen. 18 Kürzel unter Keyboard shortcuts ändern. |
-| Strg+Umschalt+J | Zweiten Textchat öffnen, während der Hauptauftrag läuft. Strg+Enter sendet. Der Seitenchat verwendet das gewählte lokale Modell und bis zu zwölf vorherige Nachrichten. Ollama kann Anfragen nacheinander ausführen. |
-| Unter einer Antwort | Kopieren, als Markdown speichern, vorlesen oder über das Menü an dieser Stelle verzweigen. Retry übernimmt die letzte Frage als bearbeitbaren Entwurf ohne Anhänge. |
-| Configuration | Lokale Zusammenfassung älterer Beiträge, Rückfragen und freiwillige unabhängige Codeprüfung. Parallel checks erlaubt zwei angefragte Prüfer mit Lese- und Suchwerkzeugen im Projekt. |
-| Appearance | Graphite, Black, Midnight, Light und Windows-Farbschema. Skalierung von 90 bis 125 Prozent. |
-| Dot | Lokale Zeitpläne, Vorschau, Pause, einmalige Ausführung, Benachrichtigungen und letzte Ergebnisse. |
-| General → Keep tasks running | Beim Schließen mit aktiven Aufgaben oder Zeitplänen minimieren. File → Exit beendet den Prozess. |
+| Task | Where to start |
+| --- | --- |
+| Explore a codebase | Open a project, attach files or paste an image. Use **Read only** for investigation or **Chat only** to keep project tools off. |
+| Review a change | Open **Git** for status, diffs, individual hunks, branches and worktrees. **Configuration → Independent reviewer** enables a second local review with read-only project tools. |
+| Try an isolated edit | Enable **Configuration → Isolated edits**. Ask for one tracked file to be changed in a separate Git worktree. Review the proposal and decide whether to merge it. |
+| Run a command | Open **View → Terminal** for an interactive PowerShell or Command Prompt session. **Single command** runs one command. |
+| Keep a second conversation | Open a side chat, branch from an answer, search history or save a response as Markdown. |
+| Extend a workflow | **Plugins** supports built-in skills, your own Markdown instructions and local stdio MCP servers. **Dot** schedules prompts. |
+| Share a conversation | Export an HTML snapshot, create a 15-minute link on this PC or exchange an encrypted chat file with a paired Windows device. |
 
-Die Zusammenfassung startet vor dem nächsten Auftrag, wenn ältere Nachrichten aus der Kontextauswahl fallen. Sie wird mit dem aktuellen Modell erzeugt und kann Fehler enthalten. Unter dem Chattitel zeigt Context summary die Notizen an. Die Originalnachrichten bleiben erhalten. Bei einem unerwarteten Abbruch kann die App den markierten Chat öffnen. Änderungen vor dem Fortsetzen prüfen. Keine automatische Wiederholung von Befehlen.
+## Ollama profiles
 
-## Modelle
+The three optional [Modelfiles](profiles/) define instructions and generation settings. The GPT labels in the interface are aliases. You can inspect the underlying Ollama tag in the model picker.
 
-Der lokale Dienst wird unter http://127.0.0.1:11434 erwartet. Bei Offline-Anzeige Ollama starten und unter Model Providers auf Check klicken. Der aktive Chat merkt sich das Modell. Über das Dreipunktmenü und Set as default wird separat die Voreinstellung neuer Chats geändert.
+| Profile | Ollama tag | Base model | Suggested use |
+| --- | --- | --- | --- |
+| **Astra 6.2** | `local-astra:6.2` | `gemma4:26b` | The default preset for multi-file edits and tests |
+| **Sol 6.2** | `local-sol:6.2` | `gemma4:26b` | Focused changes and short iterations |
+| **Astra 6.3** | `local-astra:6.3` | `gemma4:31b` | Larger reviews and debugging when more memory is available |
 
-Die drei getesteten Profile liegen als Modelfiles im Ordner `profiles`. Die Modellgewichte sind separat über Ollama erhältlich. Für die beiden 6.2-Profile in PowerShell im entpackten Ordner oder im Stammverzeichnis des Repositorys ausführen. Vorher mit `ollama list` prüfen, ob gleichnamige Profile bereits existieren. `ollama create` kann diese ersetzen.
+The two 6.2 profiles share base weights. On the test PC with a 12 GB RTX 3060 and 32 GB of RAM, Astra 6.3 was slower. Hardware requirements vary by model. Check [Gemma 4 sizes and terms](https://ollama.com/library/gemma4) before downloading.
+
+Open PowerShell in **OpnCodex-Windows** or the repository root. Run `ollama list` first. Creating an existing tag can replace its configuration for every local Ollama client.
+
+**Astra 6.2 and Sol 6.2**
 
 ```powershell
 ollama pull gemma4:26b
-ollama create local-astra:6.2 -f ./profiles/local-astra-6.2.Modelfile
-ollama create local-sol:6.2 -f ./profiles/local-sol-6.2.Modelfile
+ollama create local-astra:6.2 -f .\profiles\local-astra-6.2.Modelfile
+ollama create local-sol:6.2 -f .\profiles\local-sol-6.2.Modelfile
 ```
 
-Für das größere Profil Astra 6.3 zusätzlich ausführen.
+**Astra 6.3**
 
 ```powershell
 ollama pull gemma4:31b
-ollama create local-astra:6.3 -f ./profiles/local-astra-6.3.Modelfile
+ollama create local-astra:6.3 -f .\profiles\local-astra-6.3.Modelfile
 ```
 
-- local-astra:6.2 ist der Standard und verwendet Gemma 4 26B.
-- local-sol:6.2 verwendet dieselben Gewichte mit direkteren Vorgaben.
-- local-astra:6.3 verwendet Gemma 4 31B und reagierte auf der getesteten RTX 3060 deutlich langsamer.
-- Die GPT-Namen sind lokale Preset-Namen. Eine Gleichwertigkeit mit OpenAI-Modellen wird nicht vorausgesetzt. Für die eigenen Profile ist die echte Modell-ID im Tooltip sichtbar.
-- Klick rechts unten auf den Namen öffnet den Regler, Klick in der Karte auf den Modellnamen die Auswahl. Minimal und Low deaktivieren Thinking bei unterstützten booleschen Modellen, höhere Stufen erhöhen das Ausgabelimit und aktivieren Thinking. Die Ausgabe wird zusätzlich auf den halben Kontext begrenzt. GPT-OSS erhält benannte Denkstufen.
-- Ein Download kontaktiert die Ollama-Registry. Vorher Größe, Lizenz und freien Platz prüfen. Die Anzeige nennt den aktuellen Layer und verarbeitete Bytes. Bei Abbruch erneut Download wählen. Downloads merkt sich die Bibliotheksaufträge pro Profil. Unterbrochene Aufträge lassen sich manuell erneut starten. Die Wiederverwendung vorhandener Teildaten übernimmt Ollama. Ein Update kann mit einem eigenen Backup-Tag gesichert werden.
-- Ein Profil lässt sich aus einem vorhandenen Modell erstellen. Der neue Name beginnt mit opn-. Vorhandene lokale Tags sind auch für andere Ollama-Programme sichtbar. Remove entfernt den ausgewählten Tag aus Ollama. Nicht benötigte Modelle können alternativ entladen werden.
-- Wer OpenCode separat startet, muss den Ollama-Anbieter und die gewünschten Tags auch dort einrichten.
+Return to **Models → Refresh → Installed** and click **Use**. The app also supports **Download base → Create profile** with your own instructions. Use the commands above to reproduce the bundled settings.
 
-## Bedienung
+<details>
+<summary>Model controls, downloads and updates</summary>
 
-Strg+N startet einen Chat. Strg+Umschalt+N öffnet einen temporären Chat, Strg+K die Suche, Strg+B die Seitenleiste. Das Menü am Titel enthält Umbenennen, Verzweigen, Aktivitäten, Archiv und Export. Mit Umschalt+Enter entsteht ein Zeilenumbruch. Während einer Antwort reiht Enter eine Nachricht ein. Strg+Enter liefert eine Korrektur beim nächsten Werkzeugschritt oder als Folgeanfrage. Esc stoppt die aktuelle Aufgabe. Ausgeführte Änderungen bleiben bestehen.
+Click the model name in the composer to adjust effort. Click the name inside the popover to switch models. Minimal and Low disable thinking on supported models with a boolean thinking switch. Higher levels increase the output budget. The app limits output to half the context window.
 
-Das Plusmenü öffnet Dateien, Skills, Appshots, Browser, Review und Computer Use. Bilder per Strg+V oder als Anhang hinzufügen. Der Anhang wird mit dem nächsten Auftrag verarbeitet. Die Bilddaten selbst liegen nur im laufenden Auftrag, während Pfade und Antworttexte im Verlauf stehen können. Textanhänge werden Teil der Nutzernachricht.
+Retry interrupted transfers from **Downloads**. Ollama handles reuse of partial layers. **Data controls** can resume interrupted downloads on startup. You can create a backup tag before an update. **Unload** releases memory. **Remove tag** affects all local Ollama clients. If you also use OpenCode, configure its Ollama provider and tags separately.
 
-Bei Computer Use ein sichtbares Fenster auswählen. Bilder dieses Fensters gehen bis zur Trennung mit den Anfragen an das lokale Modell. Eingaben einzeln prüfen. Eine markierte Position kann durch nachträgliche Änderungen der Anwendung veralten. Vor geheimen Eingaben die Verbindung trennen. Ein einzelner Appshot lässt sich ohne dauerhafte Steuerung anhängen. Die optionale Windows-UI-Automation liefert zugängliche Namen nach Freigabe. Geschützte und minimierte Fenster können leer sein.
+</details>
 
-View → Terminal öffnet eine interaktive PowerShell- oder cmd-Sitzung im Projekt. Variablen und Arbeitsordner bleiben bis zum Schließen des Terminalfensters erhalten. View → Single command führt einen Einzelbefehl aus. Git bietet Status, Branches, Diff, Stage, Commit, Fetch, Push und neue Worktrees. Git → Hunks merkt einzelne Textänderungen vor und nimmt sie aus dem Index. Manage trees bietet das Entfernen sauberer, von dieser App verwalteter Arbeitskopien mit Git-Wiederherstellungsreferenz. Pull requests verwendet die installierte und angemeldete GitHub CLI. Das Erstellen eines Entwurfs veröffentlicht nach der Bestätigung Daten auf GitHub. Für Review werden verfolgte Änderungen gegenüber HEAD in den Entwurf übernommen. Prüfen und erst danach senden. Die Änderungskarte und Undo gelten für Änderungen der internen Dateiwerkzeuge. Shell und Git haben eigene Auswirkungen.
+## Computer Use
 
-## Lokale Daten
+Start with an empty Notepad document. Use a test window without private tabs or sensitive text.
 
-Die SQLite-Datenbank liegt unter %LOCALAPPDATA%/OpnCodex/opncodex.db. Historie, Anhangpfade, Wiederherstellungskopien, lokale Notizen und Statistiken sind dort unverschlüsselt. Profile teilen dasselbe Windows-Konto und sind keine Zugriffssperre. Der App-Ordner ist unabhängig von Lokalwerk und Codex. Vor einem Backup die App schließen und den ganzen Datenordner sichern.
+1. Open **Settings → Integrations → Computer use**. Enable **Allow window actions** and **Accessible text**.
+2. Next to **Active window**, choose **Select** and pick the test document. Click its name in the sidebar to preview the captured window.
+3. Select **Controls** to inspect accessible fields. Choose the editor, enter a short line and select **Fill field**. Review the click and typing separately.
+4. You can also ask the model to perform the same task in chat. Select **Disconnect** when you finish.
 
-Import liest die alten JSON-Dateien manuell und überspringt vorhandene IDs. Die ursprünglichen Dateien bleiben unverändert. Kopien erfolgreicher JSON-Importe liegen unter legacy-backups im lokalen App-Ordner und müssen bei Bedarf separat gelöscht werden. Import → Choose ZIP übernimmt vertrauenswürdige Chats aus dem OpnCodex-Export ohne lokale Dateiverknüpfungen, Projektzugriff, Statistiken und Einstellungen. Nur vertrauenswürdige Quellen verwenden. Der ZIP-Export enthält Chatdaten und Nutzungswerte. Er ist keine vollständige Wiederherstellungssicherung und kann vertrauliche Texte enthalten. Browserdaten können separat im Browser gelöscht werden. Die Kontolöschung für weitere Profile bereinigt die Datenbankeinträge, nicht externe Projektdateien oder Browserordner.
+> Find the editable field in the connected document and type “Hello from OpnCodex”. Leave the document unsaved.
 
-## Optionale Integrationen
+The preview supports pointer movement, clicks, scrolling and single-line input. Field entry is limited to 500 characters. If the window changes, refresh the preview and inspect the controls again. **Hide top of capture** masks the selected strip and blocks clicks there. Window titles and accessible names can still contain private information.
 
-Der WebView2-Browser ist für lokale Vorschauen gedacht. Externe Navigation separat aktivieren. Web search sendet die eingegebene Suchanfrage an DuckDuckGo. Quote text übernimmt nach Prüfung eine Markierung oder einen Textauszug in den Entwurf. Der Browserfilter ist keine Netzwerksandbox. Windows-Diktat kann Microsoft-Dienste nutzen. Vorlesen verwendet die Windows-Sprachausgabe. Voice chat bietet einen temporären Dialog mit lokalem Ollama, optionaler Windows-Offlinespracherkennung und Vorlesen. Listen startet jeweils eine Aufnahme. Den erkannten Text vor dem Senden prüfen. Lokale Skills sind wiederverwendbare Anweisungen. Stdio-MCP unterstützt mehrere eigenständig startbare lokale Programme ohne Startargumente und manuelle Werkzeugaufrufe. Das gewählte Programm und weitere ausdrücklich aktivierte Einträge sind für Modellanfragen verfügbar, wenn Allow agent requests eingeschaltet ist. Unter Plugins kann auch das Modell eine Ausführung anfragen. Start und Werkzeugargumente einzeln prüfen. Nur bekannte Programme verwenden.
+> [!IMPORTANT]
+> While a window is connected, requests can include its screenshots. Disconnect before entering secrets. Use **Appshot** for a single capture. Shell commands run under your Windows account. Review each action and use trusted projects only.
 
-Automations legt mit eingeschalteter Planung zur fälligen Zeit einen Entwurf an, solange die App im Chatfenster offen und frei ist. Automatische Textgenerierung ist optional und arbeitet ohne Projektwerkzeuge. Neue Dots merken sich bei der Erstellung den Modus Entwurf oder automatische Textgenerierung. Wiederholungen verwenden feste Minutenintervalle. Verpasste Intervalle werden zusammengefasst. Im Normalfall laufen Zeitpläne nur in der geöffneten App. Continue Dots after exit startet bei aktiven Zeitplänen einen eigenen Prozess mit dem Argument --dots. Er läuft bis zum erneuten Öffnen der App, bis alle Aufgaben erledigt oder pausiert sind oder die Windows-Sitzung endet. Der Prozess verarbeitet ausschließlich Entwürfe und freigegebene lokale Textaufträge ohne Werkzeuge. Scheitert die Modellantwort, bleibt ein Entwurf erhalten. Hooks sind nach Bestätigung ausführbare Befehle nach Projektaufträgen.
+## Keyboard shortcuts
 
-Unter Codex Cloud kann man eigene HTTPS-Ollama-Ziele oder eine lokale Loopback-Adresse speichern. Die Funktion sendet nur einen ausdrücklich bestätigten Text an den gewählten Endpunkt. Sie stellt keine gehosteten Codex-Worker bereit. Der normale Chat wechselt nicht auf diese Verbindung.
+| Shortcut | Action | Shortcut | Action |
+| --- | --- | --- | --- |
+| **Ctrl+N** | New chat | **Ctrl+Shift+N** | Temporary chat |
+| **Ctrl+O** | Open project | **Ctrl+M** | Models |
+| **Ctrl+K** | Find a chat | **Ctrl+Shift+K** | Command menu |
+| **Ctrl+,** | Settings | **Ctrl+Shift+G** | Git |
+| **Ctrl+Shift+J** | Side chat | **Ctrl+Shift+I** | Appshot |
+| **Shift+Enter** | Insert a line break | **Esc** | Stop the current task |
 
-## Quellcode und Test
+During a response, **Enter** queues a follow-up. **Ctrl+Enter** sends a correction at the next tool step or as a follow-up. Stopping a task leaves completed changes in place. Customize bindings under **Keyboard shortcuts**.
 
-Mit .NET-10-SDK im Quellpaket ausführen.
+## Local data and optional connections
+
+OpnCodex connects to Ollama at `http://127.0.0.1:11434`. The app stores chats, attachment paths, usage records and edit backups in an **unencrypted** SQLite database at `%LOCALAPPDATA%\OpnCodex\opncodex.db`. Profiles share your Windows account. Exit the app fully and back up the entire data folder before moving or resetting it.
+
+<details>
+<summary>Sharing, imports and paired devices</summary>
+
+A snapshot link is available on this PC for 15 minutes. Anyone on the PC with the link can read the snapshot until it expires or is revoked. Review HTML files and ZIP exports before sharing them. Imported ZIP chats open without project access. A chat export is only a partial backup.
+
+For offline transfers, export a public profile card from **Connections** on each Windows PC. Exchange the cards, choose **Pair** on each device and compare fingerprints through a separate trusted channel. Select a saved chat, review **Export chat** and transfer the encrypted `.opnchat` file manually. Use **Open file** on the receiving device. Unpairing cannot recall existing copies.
+
+</details>
+
+<details>
+<summary>Network access, tools and background work</summary>
+
+Model downloads contact the Ollama registry. Web search sends queries to DuckDuckGo. External browser navigation, Windows dictation, Git remotes and third-party tools can contact external services. Use trusted MCP programs and review arguments before allowing a tool to run.
+
+**Codex Cloud** is the settings page for a server you control. **Code Review → Own Ollama reviewer** lets you inspect and edit up to 25,500 characters of tracked changes against HEAD before you confirm submission. Regular local chats stay on the local provider.
+
+**Dot** normally prepares drafts while the app is open. Automatic generation and **Continue Dots after exit** are optional. Background text tasks run without project tools. **General → Windows Sandbox** can prepare a separate, read-only project copy for a manual guest session. Ordinary commands still run on the host.
+
+</details>
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Ollama appears offline | Start Ollama, run `ollama list` in PowerShell, then open **Model Providers → Check**. Verify that the local service listens on port 11434. |
+| The default model is missing | Press **Ctrl+M**, select an installed chat model and set it as the default, or create the bundled profiles above. |
+| The app asks for a runtime | Install the **x64 Desktop Runtime** for .NET 10. Extract the full ZIP again if files are missing. |
+| The browser or terminal is blank | Check the WebView2 Runtime installation. |
+| A connected window stops accepting input | Restore the window, check focus, refresh the preview and inspect the fields again. Protected windows may block capture. |
+| A model runs slowly | Unload unused models and try a smaller model or a lower effort setting. |
+
+## Build and test
+
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) on Windows. Run these commands in PowerShell from the repository root.
 
 ```powershell
 dotnet publish src/OpnCodex.csproj -c Release -r win-x64 --self-contained false -o build/app
 Copy-Item README.md build/app/Start.md
+Copy-Item docs build/app/ -Recurse -Force
 Copy-Item profiles build/app/ -Recurse -Force
 Copy-Item src/TerminalAssets/*-LICENSE.txt build/app
 Copy-Item LICENSE, NOTICE.md, TESTS.md, SECURITY.md, WebView2-LICENSE.txt, WebView2-NOTICE.txt build/app
 ```
 
-Der Windows-Integrationstest verwendet ein separates Datenverzeichnis und ein temporäres Git-Repository. Er benötigt Ollama mit den drei oben genannten Profilen und Git für Windows im Standardpfad. Das Prüfprotokoll und eigene Ansichtsaufnahmen werden im Testausgabeordner gespeichert. Das temporäre Datenverzeichnis liegt unter %TEMP%/OpnTests. Die Tests erzeugen keine öffentlichen Uploads.
+Run `build\app\OpnCodex.exe`. The preview passed [200 integration checks](tests/results.txt) and [12 checks in Notepad and Edge](tests/real-apps.txt) across the three profiles. See [test coverage and limitations](TESTS.md) for the scope of the original run.
+
+<details>
+<summary>Run the Windows integration suite</summary>
+
+Use a disposable test session with Git for Windows in its default location, Ollama running and all three profiles installed. Test builds use a separate data directory under `%TEMP%\OpnTests` and a temporary Git repository. Keep the test build separate from the release build.
 
 ```powershell
 dotnet publish src/OpnCodex.csproj -p:Smoke=true -c Release -r win-x64 --self-contained false -o build/test
@@ -153,10 +219,17 @@ Start-Process build/test/OpnCodex.exe -Wait
 Get-Content build/test/opn-tests.log
 ```
 
-Erfolg ist an DONE in der letzten Zeile erkennbar. OPN_QUICK=1 prüft nur Sol im Agentenlauf. OPN_PROFILE_TEST=1 erstellt einen temporären Ollama-Tag, entfernt ihn nach der Prüfung und prüft eine getrennte Dateibearbeitung im Test-Repository.
+The standard run ends with `DONE`. Set `OPN_QUICK=1` for a Sol-only agent run. `OPN_PROFILE_TEST=1` creates and removes a temporary Ollama tag and tests isolated edits.
 
-Für den zusätzlichen Windows-Livetest im Testbuild OPN_DESKTOP=1 setzen, mit OPN_VISION=1 außerdem Sol einbeziehen. Nach dem Start das Fenster OpnCodex Input Test Runner innerhalb von 90 Sekunden aktivieren. Hände von Maus und Tastatur nehmen. Der Testprozess öffnet ein eigenes Ziel in einem separaten Prozess, gibt nur zu diesem Ziel passende Testdialoge frei und prüft die angekommenen Ereignisse. Eine störende Eingabe kann den Test abbrechen. Der normale Build enthält weder die Teststeuerung noch die automatische Bestätigung.
+For desktop input tests, set `OPN_DESKTOP=1` and optionally `OPN_VISION=1`. Activate the OpnCodex Input Test Runner within 90 seconds and leave the mouse and keyboard idle.
 
-Für den separaten Test mit echten Programmen im Testbuild ausschließlich OPN_REAL_APPS=1 setzen. Ein entsperrter Windows-Desktop, Notepad, Microsoft Edge und die drei lokalen Profile werden benötigt. Den Test-Runner in den Vordergrund holen. Notepad kann frühere Tabs wiederherstellen. Deshalb nur in einer geeigneten Testsitzung ohne vertrauliche Inhalte ausführen. Der Test legt neue Dateien und ein eigenes Edge-Profil im Testordner an. Sind Testfenster nicht im Vordergrund, zeigen ACTIVATE-Zeilen im Log den Titel an. Nur das passende Testfenster aktivieren. Die App bestätigt im Testbuild ausschließlich auf das Testziel begrenzte Aktionen. Das Protokoll endet bei Erfolg mit REAL DONE.
+For the separate real-app suite, use `OPN_REAL_APPS=1` alone alongside `OPN_TEST_DIR`. Use an unlocked test desktop with no private documents. Notepad may restore old tabs. The test creates new files and a separate Edge profile. Follow the runner's focus prompts and look for `REAL DONE` in the log. Only the test build includes automatic approvals restricted to test targets.
 
-Die Dokumentation [TESTS.md](TESTS.md) listet den genauen Prüfumfang und offene Funktionslücken. [LICENSE](LICENSE) und [NOTICE.md](NOTICE.md) beschreiben die Lizenzierung.
+</details>
+
+## Project
+
+- **glitchbyemilia (Emilia Blau)** — Project lead and developer
+- **codex (GPT-6.3 Astra)** — AI development assistance
+
+[Contributing](CONTRIBUTING.md) · [Security notes](SECURITY.md) · [Third-party notices](NOTICE.md) · [Apache License 2.0](LICENSE)
